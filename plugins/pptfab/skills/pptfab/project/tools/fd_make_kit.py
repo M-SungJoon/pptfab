@@ -48,19 +48,24 @@ for fid, files in FP.FONT_FILES.items():
     lic = PROJECT / "fonts" / "licenses" / f"{files[0].split('-')[0].replace('.ttf', '')}-OFL.txt"
     if lic.exists(): shutil.copy2(lic, dst / "OFL.txt")
 
+for cmd, extra, what in (("INSTALL.cmd", "", "install the kit to %LOCALAPPDATA%\\pptfab and connect AI apps"),
+                         ("UPDATE.cmd", "", "update the installed kit from the latest GitHub release"),
+                         ("UNINSTALL.cmd", " -Uninstall", "remove the kit and its AI-app connections")):
+    (KIT / cmd).write_bytes(
+        f'@echo off\r\nrem PPT-Fab: {what}.\r\n'
+        f'powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0project\\tools\\fd_install.ps1"{extra} %*\r\n'.encode())
 (KIT / "SETUP.cmd").write_bytes(
     b'@echo off\r\nrem PPT-Fab setup: Python packages, fonts, optional gpt-image skill, then the setup check.\r\n'
     b'powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0project\\tools\\fd_setup.ps1" %*\r\n')
 (KIT / "START-HERE.txt").write_text(
     "피티팹 PPT-Fab 키트 (국문 '피티팹', 영문 'PPT-Fab' — 어느 이름으로 불러도 됩니다)\n\n"
     "1. PowerPoint 데스크톱이 있는 Windows PC인지 확인합니다.\n"
-    "2. 이 폴더의 SETUP.cmd를 더블클릭합니다 (Claude 앱 안에서 실행하지 말고 직접).\n"
-    "   Python·패키지·글꼴(Pretendard·Freesentation·나눔고딕)을 설치하고, gpt-image 스킬 설치 여부를 묻고, 점검까지 합니다.\n"
-    "3. 점검 결과에 MISSING이 없으면, Claude Code에서 이 폴더를 열고:\n"
-    "   project/README.md를 읽고 피티팹(PPT-Fab)으로 덱을 만들어 줘\n\n"
-    "Codex(ChatGPT) · Antigravity(Gemini)에서도 같은 방법으로 씁니다. 이 폴더를 열면 AGENTS.md / GEMINI.md의 지침을 읽습니다.\n"
-    "   자동으로 읽지 않으면 이렇게 요청합니다: AGENTS.md와 project/README.md를 읽고 피티팹(PPT-Fab)으로 덱을 만들어 줘\n\n"
-    "자세한 설명: project/README.md §11 (다른 PC에서 쓰기)\n", encoding="utf-8-sig")
+    "2. 이 폴더의 INSTALL.cmd를 더블클릭합니다 (Claude 앱 안에서 실행하지 말고 직접).\n"
+    "   키트를 %LOCALAPPDATA%\\pptfab 에 설치하고, Python·패키지·글꼴을 설치한 뒤,\n"
+    "   Claude Code · Codex · Antigravity(Gemini) 중 설치된 앱에 피티팹을 연결합니다.\n"
+    "3. 아무 프로젝트 폴더에서 AI에게: 피티팹으로 착수보고 PPT 만들어 줘\n\n"
+    "업데이트: %LOCALAPPDATA%\\pptfab\\UPDATE.cmd   제거: %LOCALAPPDATA%\\pptfab\\UNINSTALL.cmd\n"
+    "설치한 뒤에는 이 압축 푼 폴더를 지워도 됩니다.\n", encoding="utf-8-sig")
 # instructions for other coding agents (Codex reads AGENTS.md, Gemini / Antigravity read GEMINI.md): one source, two names
 guide = (TOOLS / "kit-agents.md").read_text(encoding="utf-8")
 for name, tool in (("AGENTS.md", "Codex 등 AGENTS.md를 읽는 AI"), ("GEMINI.md", "Gemini · Antigravity")):

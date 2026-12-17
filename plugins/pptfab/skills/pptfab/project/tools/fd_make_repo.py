@@ -63,12 +63,27 @@ description: {DESCRIPTION}
 
 이 스킬 폴더가 곧 **피티팹 키트**입니다. 아래 지침의 `project/…`, `SETUP.cmd`, `fonts/`는 모두 **이 SKILL.md가 있는 폴더**를 기준으로 한 경로입니다. 명령을 실행할 때는 이 폴더의 절대 경로를 붙여 씁니다.
 
-- **필요한 환경:** Windows + PowerPoint 데스크톱 + Python 3.10 이상. 처음 쓰는 PC는 `SETUP.cmd`가 Python 패키지와 글꼴을 설치합니다. 사용자에게 이 폴더의 `SETUP.cmd` **절대 경로를 알려 주고 직접 더블클릭**하게 합니다(Claude 안에서 실행하지 않습니다).
-- **스킬 폴더는 읽기 전용으로 다룹니다.** 플러그인으로 설치하면 업데이트할 때 이 폴더가 통째로 바뀝니다. 덱·빌드 스크립트·그림 같은 결과물은 사용자가 정한 작업 폴더에 둡니다.
+- **필요한 환경:** Windows + PowerPoint 데스크톱 + Python 3.10 이상. 보통 `INSTALL.cmd`로 `%LOCALAPPDATA%\\pptfab`에 설치되어 있고, 설치할 때 Python 패키지와 글꼴도 함께 설치됩니다. 점검(`fd_check_setup.py`)에서 MISSING이 나오면 사용자에게 이 폴더의 `SETUP.cmd` **절대 경로를 알려 주고 직접 더블클릭**하게 합니다(Claude 안에서 실행하지 않습니다).
+- **키트 폴더는 읽기 전용으로 다룹니다.** 업데이트(`UPDATE.cmd`)할 때 이 폴더가 통째로 바뀝니다. 덱·빌드 스크립트·그림 같은 결과물은 현재 작업 폴더나 사용자가 정한 폴더에 둡니다.
 - **claude.ai(웹·앱)에 업로드해 쓸 때**는 PowerPoint가 없는 리눅스 환경이라 `fd_finish.ps1`(글꼴 포함·PNG·PDF 내보내기)을 돌릴 수 없습니다. python-pptx로 초안 PPTX까지만 만들고, 마무리는 Windows PC에서 하도록 안내합니다.
 
 """
 (SKILL / "SKILL.md").write_text(head + guide, encoding="utf-8")
+
+(SKILL / "VERSION").write_text(version + "\n", encoding="utf-8")
+
+# repo root: the installer launcher (latest GitHub release) and pointers for agents opened at the root
+KITREL = r"plugins\pptfab\skills\pptfab"
+for cmd, extra, what in (("INSTALL.cmd", "", "installs the latest GitHub release"),):
+    (REPO / cmd).write_bytes(
+        f'@echo off\r\nrem PPT-Fab {what}.\r\n'
+        f'powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0{KITREL}\\project\\tools\\fd_install.ps1"{extra} %*\r\n'.encode())
+for name in ("AGENTS.md", "GEMINI.md"):
+    (REPO / name).write_text(
+        "# 피티팹 PPT-Fab 저장소\n\n"
+        f"이 저장소의 키트와 지침은 `plugins/pptfab/skills/pptfab/`에 있습니다. 피티팹 · PPT-Fab으로 발표자료를 만들 때는 "
+        f"`plugins/pptfab/skills/pptfab/{name}`를 읽고 따르며, 그 지침의 `project/…` 경로는 `plugins/pptfab/skills/pptfab/` 기준입니다.\n\n"
+        "여러 프로젝트에서 쓰려면 이 폴더를 열지 말고 `INSTALL.cmd`로 설치하세요(README 참고).\n", encoding="utf-8")
 
 # 3. manifests
 pj.parent.mkdir(parents=True, exist_ok=True)

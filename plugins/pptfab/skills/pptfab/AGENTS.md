@@ -71,7 +71,7 @@
 - 결과물(PPTX, PDF, 빌드 스크립트, 그림)은 사용자가 지정한 폴더에 둡니다.
 
 ## 4. 설치 문제
-- `python project/tools/fd_check_setup.py` 결과에 MISSING이 있으면 직접 고치지 않습니다. 사용자에게 키트의 `SETUP.cmd`를 **직접 더블클릭**해 달라고 안내합니다.
+- `python project/tools/fd_check_setup.py` 결과에 MISSING이 있으면 직접 고치지 않습니다. 사용자에게 키트의 `SETUP.cmd`를 **직접 더블클릭**해 달라고 안내합니다. 키트 자체가 오래됐으면 `UPDATE.cmd`(설치된 키트 폴더, 보통 `%LOCALAPPDATA%\pptfab`)를 안내합니다.
 - PowerPoint가 이미 열려 있으면 닫지 않습니다.
 
 ## 5. 이미지 생성

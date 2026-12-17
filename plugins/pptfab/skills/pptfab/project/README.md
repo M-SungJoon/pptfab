@@ -362,6 +362,7 @@ PowerPoint는 굵게 켜기/끄기만 있어서, 500·600·800은 **글꼴 이�
 | `fd_check_setup.py` | 설치 점검 — Python 패키지 · 글꼴(Pretendard 필수, 고른 글꼴) · PowerPoint · 표지 디자인/샘플 이미지 · (선택) gpt-image를 한 번에 확인(§11) |
 | `fd_presets.py` · `fd_theme_recolor.py` | 색 팔레트 8종·글꼴 3종 프리셋과 대비 점검표, 표지 디자인 다시 칠하기(§3-2) |
 | `fd_make_repo.py <repo_dir>` | GitHub 배포용 플러그인 저장소(`plugins/pptfab/skills/pptfab`)와 `pptfab-skill.zip` 만들기(§11). 키트를 그대로 풀어 `SKILL.md`를 붙임 |
+| `fd_install.ps1 [-Uninstall]` | 키트의 `INSTALL.cmd` · `UPDATE.cmd` · `UNINSTALL.cmd`가 부름. GitHub 최신 릴리스를 `%LOCALAPPDATA%\pptfab`에 두고 Claude Code · Codex · Antigravity(Gemini)에 연결(§11) |
 | `fd_make_kit.py [out_dir]` | 다른 PC용 키트(`PPT-Fab-Kit.zip`) 만들기(§11). `kit-agents.md`를 키트의 `AGENTS.md` · `GEMINI.md`로 넣음 |
 
 필요한 것: `tools/requirements.txt`(python-pptx · lxml · Pillow · numpy), Windows PowerPoint, Pretendard 다섯 굵기 설치(다른 글꼴을 고르면 그 글꼴도). 미리보기 렌더만 Edge + `playwright`. 표지 디자인 그림은 `FD_THEME_DIR`(지정했을 때) → `project/assets/Themes`(키트) → `field-deck/images/themes`(작성 폴더) 순서로 찾고, 생성 원본과 결과물은 `project/` 바깥 `field-deck/`에 둡니다.
@@ -374,7 +375,7 @@ PPTX를 만드는 도구는 각자의 PC에서 돕니다. 디자인 시스템 �
 1. claude.ai의 이 디자인 시스템 페이지에서 *공유*로 받을 사람(또는 조직)을 추가합니다 — 규칙을 페이지에서 보게 합니다.
 2. `python project/tools/fd_make_kit.py` → `field-deck/dist/PPT-Fab-Kit.zip`(약 35 MB: 브랜드북·토큰·컴포넌트·도구·아이콘 + 표지 디자인 17종·샘플 사진 + 스타터 PPTX/PDF + **설치용 글꼴 3종**(`fonts/`, 모두 SIL OFL 1.1, 라이선스는 `project/fonts/licenses`) + `SETUP.cmd`)을 Google Drive나 메일로 전합니다. 글꼴은 관리자 PC에 설치된 파일을 담으므로 세 글꼴이 모두 설치돼 있어야 합니다.
 3. 디자인 시스템을 고칠 때마다 키트를 다시 만들어 전합니다(키트는 만든 시점의 사본).
-4. **GitHub로 배포할 때**는 `python project/tools/fd_make_repo.py <저장소 폴더>`로 같은 키트를 Claude Code 플러그인 저장소 구조(스킬 `pptfab`)로 풀어 놓고, claude.ai 업로드용 `pptfab-skill.zip`도 만듭니다. 저장소의 `README.md`가 설치 방법을 안내합니다.
+4. **GitHub로 배포할 때**는 `python project/tools/fd_make_repo.py <저장소 폴더> --version X.Y.Z`로 같은 키트를 저장소(https://github.com/M-SungJoon/pptfab)에 풀어 놓고 `pptfab-skill.zip`을 만들어 Release에 올립니다. 받는 사람은 zip을 풀어 `INSTALL.cmd`를 더블클릭하면 키트가 `%LOCALAPPDATA%\pptfab`에 설치되고 Claude Code · Codex · Antigravity(Gemini)에 연결됩니다.
 
 **받는 사람 (새 PC)**
 

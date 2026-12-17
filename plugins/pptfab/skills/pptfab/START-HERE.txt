@@ -1,12 +1,10 @@
 ﻿피티팹 PPT-Fab 키트 (국문 '피티팹', 영문 'PPT-Fab' — 어느 이름으로 불러도 됩니다)
 
 1. PowerPoint 데스크톱이 있는 Windows PC인지 확인합니다.
-2. 이 폴더의 SETUP.cmd를 더블클릭합니다 (Claude 앱 안에서 실행하지 말고 직접).
-   Python·패키지·글꼴(Pretendard·Freesentation·나눔고딕)을 설치하고, gpt-image 스킬 설치 여부를 묻고, 점검까지 합니다.
-3. 점검 결과에 MISSING이 없으면, Claude Code에서 이 폴더를 열고:
-   project/README.md를 읽고 피티팹(PPT-Fab)으로 덱을 만들어 줘
+2. 이 폴더의 INSTALL.cmd를 더블클릭합니다 (Claude 앱 안에서 실행하지 말고 직접).
+   키트를 %LOCALAPPDATA%\pptfab 에 설치하고, Python·패키지·글꼴을 설치한 뒤,
+   Claude Code · Codex · Antigravity(Gemini) 중 설치된 앱에 피티팹을 연결합니다.
+3. 아무 프로젝트 폴더에서 AI에게: 피티팹으로 착수보고 PPT 만들어 줘
 
-Codex(ChatGPT) · Antigravity(Gemini)에서도 같은 방법으로 씁니다. 이 폴더를 열면 AGENTS.md / GEMINI.md의 지침을 읽습니다.
-   자동으로 읽지 않으면 이렇게 요청합니다: AGENTS.md와 project/README.md를 읽고 피티팹(PPT-Fab)으로 덱을 만들어 줘
-
-자세한 설명: project/README.md §11 (다른 PC에서 쓰기)
+업데이트: %LOCALAPPDATA%\pptfab\UPDATE.cmd   제거: %LOCALAPPDATA%\pptfab\UNINSTALL.cmd
+설치한 뒤에는 이 압축 푼 폴더를 지워도 됩니다.
