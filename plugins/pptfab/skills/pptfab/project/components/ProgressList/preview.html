@@ -1,0 +1,35 @@
+<!-- @dsCard group="Data" height=720 width=1280 subtitle="Horizontal progress bars with value tags" -->
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><title>ProgressList</title>
+<style>.pl { display:grid; grid-template-columns: 1fr 1fr; gap:28px 56px; padding-top:12px; }
+.pb .top { display:flex; justify-content:space-between; align-items:baseline; margin-bottom:10px; }
+.pb b { font-size:21.33px; color: var(--ink); }
+.pb .v { font-size:30px; font-weight:800; color: var(--brand); letter-spacing:-.02em; font-variant-numeric: tabular-nums; }
+.pb .v small { font-size:17px; color: var(--accent-ink); margin-left:2px; }
+.pb .trk { height:14px; border-radius: var(--radius-pill); background: var(--track); overflow:hidden; }
+.pb .trk i { display:block; height:100%; border-radius: var(--radius-pill); background: var(--chart-2); }
+.pb .trk i.hi { background: var(--accent); }
+.pb p { margin-top:8px; font-size:16px; color: var(--ink-sub); }
+.pb p.nx { margin-top:2px; font-size:15px; color: var(--ink-muted); } .pb p.nx b { font-size:15px; color: var(--brand-2); margin-right:6px; }
+.tot { margin-top:32px; padding-top:20px; border-top:1px solid var(--line); display:grid; grid-template-columns: 220px 1fr auto; gap:24px; align-items:center; }
+.tot .k { font-size:17px; font-weight:700; color: var(--ink-sub); } .tot .k b { display:block; font-size:30px; color: var(--brand); letter-spacing:-.02em; }
+.tot .stk { display:flex; height:22px; border-radius: var(--radius-pill); overflow:hidden; background: var(--track); } .tot .stk i { display:block; height:100%; }
+.tot .lg { display:flex; gap:16px; font-size:15px; color: var(--ink-sub); } .tot .lg span::before { content:''; display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:6px; background: var(--c); }</style>
+</head>
+<body>
+<div class="fd-slide">
+<div class="fd-header"><span class="fd-tag">Ⅲ 세부 과업추진계획</span><h1>2. 환경현황 조사 진척도</h1><div class="fd-logo">CI·Logo<small>CONFIDENTIAL</small></div></div>
+<div class="fd-body"><div class="pl">
+<div class="pb"><div class="top"><b>대기질 측정</b><span class="v">100<small>%</small></span></div><div class="trk"><i class="" style="width:100%"></i></div><p>1차 · 2차 측정 완료 (6개 지점)</p><p class="nx"><b>다음</b>완료 — 결과 정리 중</p></div>
+<div class="pb"><div class="top"><b>하천수질 측정</b><span class="v">75<small>%</small></span></div><div class="trk"><i class="" style="width:75%"></i></div><p>pH · BOD · COD · TOC · SS · T-N · T-P</p><p class="nx"><b>다음</b>3월 2주 갈수기 측정</p></div>
+<div class="pb"><div class="top"><b>하천저질 측정</b><span class="v">60<small>%</small></span></div><div class="trk"><i class="" style="width:60%"></i></div><p>입도분포 · T-N · T-P · Cu · Pb</p><p class="nx"><b>다음</b>3월 3주 2차 채취</p></div>
+<div class="pb"><div class="top"><b>소음·진동</b><span class="v">90<small>%</small></span></div><div class="trk"><i class="" style="width:90%"></i></div><p>주간 · 야간 등가소음도</p><p class="nx"><b>다음</b>2월 4주 야간 보완측정</p></div>
+<div class="pb"><div class="top"><b>동·식물상 조사</b><span class="v">50<small>%</small></span></div><div class="trk"><i class="" style="width:50%"></i></div><p>식물상 · 육상동물상 · 육수생물상</p><p class="nx"><b>다음</b>4월 춘계 조사</p></div>
+<div class="pb"><div class="top"><b>동계조류 조사</b><span class="v">20<small>%</small></span></div><div class="trk"><i class="hi" style="width:20%"></i></div><p>기상 악화로 2주 순연</p><p class="nx"><b>다음</b>2월 3주 재개</p></div>
+</div>
+<div class="tot"><div class="k">전체 진척<b>66%</b></div><div class="stk"><i style="width:33.3%;background:var(--chart-1)"></i><i style="width:50%;background:var(--chart-4)"></i><i style="width:16.7%;background:var(--accent)"></i></div><div class="lg"><span style="--c:var(--chart-1)">완료·90% 이상 2</span><span style="--c:var(--chart-4)">진행 3</span><span style="--c:var(--accent)">지연 1</span></div></div></div>
+<div class="fd-bar"><span class="fd-bar-k">KEY MESSAGE</span><p>동계조류 조사 <em>2월 3주차 재개</em> — 전체 공정 영향 없음</p><span class="fd-page">13</span></div>
+</div>
+</body>
+</html>

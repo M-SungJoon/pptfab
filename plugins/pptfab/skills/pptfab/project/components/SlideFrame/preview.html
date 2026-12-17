@@ -1,0 +1,18 @@
+<!-- @dsCard group="Slides · Structure" height=720 width=1280 subtitle="Content-slide anatomy: header · body · message bar" -->
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><title>SlideFrame</title>
+<style>.zone { position:absolute; inset:0; border:2px dashed var(--line-strong); border-radius: var(--radius-md); display:flex; align-items:center; justify-content:center; font-size:17px; font-weight:600; color: var(--ink-muted); background: repeating-linear-gradient(135deg, transparent 0 14px, rgba(0,68,69,.035) 14px 28px); }
+.grid12 { position:absolute; inset:0; display:grid; grid-template-columns: repeat(12, 1fr); gap: 24px; opacity:.55; }
+.grid12 i { background: var(--brand-tint); border-radius:2px; }
+.dim { position:absolute; font-size:13px; font-weight:700; color: var(--risk); letter-spacing:.04em; }</style>
+</head>
+<body>
+<div class="fd-slide">
+<div class="fd-header"><span class="fd-tag">Ⅰ 과업의 개요</span><h1>1. 과업의 내용 및 추진경위</h1><div class="fd-logo">CI·Logo<small>CONFIDENTIAL</small></div></div>
+<div class="fd-body"><div class="grid12"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="zone">BODY · 12 columns · 24px gutter · 48px side margin</div></div>
+<span class="dim" style="left:6px;top:300px">48</span><span class="dim" style="right:6px;top:300px">48</span>
+<div class="fd-bar"><span class="fd-bar-k">KEY MESSAGE</span><p>공사시 수행사가 운영시까지 → <em>복잡한 사업일수록 업무 연계성이 중요</em></p><span class="fd-page">3</span></div>
+</div>
+</body>
+</html>

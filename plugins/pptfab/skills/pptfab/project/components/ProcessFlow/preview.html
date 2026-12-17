@@ -1,0 +1,56 @@
+<!-- @dsCard group="Slides · Content" height=720 width=1280 subtitle="Chevron steps on the deep-green ramp, amber only on the step the slide is about, with owner and duration" -->
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><title>ProcessFlow</title>
+<style>.pf { display:grid; grid-template-columns: repeat(5, 1fr); gap:0; margin-top:8px; }
+.st { position:relative; height:132px; padding:0 30px 0 40px; display:flex; flex-direction:column; justify-content:center; color: var(--on-brand); clip-path: polygon(0 0, calc(100% - 28px) 0, 100% 50%, calc(100% - 28px) 100%, 0 100%, 28px 50%); margin-right:-14px; }
+.st:first-child { clip-path: polygon(0 0, calc(100% - 28px) 0, 100% 50%, calc(100% - 28px) 100%, 0 100%); padding-left:24px; }
+.st.s1 { background: var(--palette-deep); } .st.s2 { background: var(--palette-deep-2); } .st.s3 { background: var(--palette-teal-1); } .st.s4 { background: color-mix(in srgb, var(--palette-teal-1) 50%, var(--palette-teal-2)); } .st.s5 { background: var(--palette-teal-2); }
+.st .k { font-size:14px; font-weight:700; letter-spacing:.08em; opacity:.9; }
+.st h3 { font-size:21.33px; font-weight:800; margin-top:6px; line-height:1.3; }
+.det { display:grid; grid-template-columns: repeat(5, 1fr); gap:16px; margin-top:22px; }
+.det .ico { width:48px; height:48px; border-radius:50%; background: var(--brand-tint); display:grid; place-items:center; margin-bottom:18px; } .det .on .ico { background: var(--accent); } .det .ico svg { width:28px; height:28px; }
+.det .out { margin-top:16px; padding-top:12px; border-top:1px solid var(--line); font-size:14px; font-weight:700; color: var(--ink-muted); } .det .out b { display:block; font-size:16.5px; color: var(--ink); margin-top:2px; }
+.det .rule { border-top:3px solid var(--line-strong); padding-top:14px; }
+.det .on .rule { border-top-color: var(--accent); }
+.det p { font-size:16px; line-height:1.5; color: var(--ink-sub); }
+.det .who { margin-top:10px; font-size:14px; font-weight:700; color: var(--brand-2); }
+.det .when { font-size:24px; font-weight:800; color: var(--brand); margin-bottom:6px; letter-spacing:-.01em; }</style>
+</head>
+<body>
+<div class="fd-slide">
+<div class="fd-header"><span class="fd-tag">Ⅱ 과업 수행 계획</span><h1>2. 과업 협의절차</h1><div class="fd-logo">CI·Logo<small>CONFIDENTIAL</small></div></div>
+<div class="fd-body">
+<div class="pf">
+<div class="st s1"><span class="k">STEP 01</span><h3>평가준비서<br>작성</h3></div>
+<div class="st s2"><span class="k">STEP 02</span><h3>평가협의회<br>심의</h3></div>
+<div class="st s3"><span class="k">STEP 03</span><h3>평가서 초안<br>공람·설명회</h3></div>
+<div class="st s4"><span class="k">STEP 04</span><h3>평가서<br>본안 협의</h3></div>
+<div class="st s5"><span class="k">STEP 05</span><h3>협의의견<br>반영·완료</h3></div>
+</div>
+<div class="det">
+<div class=""><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#004445" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+  <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+  <path d="M10 9H8" />
+  <path d="M16 13H8" />
+  <path d="M16 17H8" /></svg></span><div class="rule"><p class="when">3개월</p><p>평가항목·범위 설정, 대안 검토</p><p class="who">○○시 · 수행기관</p></div><p class="out">산출물<b>평가준비서</b></p></div>
+<div class=""><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#004445" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+  <circle cx="9" cy="7" r="4" />
+  <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+  <path d="M16 3.13a4 4 0 0 1 0 7.75" /></svg></span><div class="rule"><p class="when">1개월</p><p>평가 항목 등 결정내용 공개</p><p class="who">환경영향평가협의회</p></div><p class="out">산출물<b>심의 결과 · 결정내용 공개문</b></p></div>
+<div class="on"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#10231F" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2z" />
+  <path d="M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1" /></svg></span><div class="rule"><p class="when">20~40일</p><p>일간·지역신문 공고, 주민 의견수렴</p><p class="who">○○시 → 주민</p></div><p class="out">산출물<b>평가서 초안 · 설명회 자료</b></p></div>
+<div class=""><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#004445" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m11 17 2 2a1 1 0 1 0 3-3" />
+  <path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4" />
+  <path d="m21 3 1 11h-2" />
+  <path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3" />
+  <path d="M3 4h8" /></svg></span><div class="rule"><p class="when">30일</p><p>○○지방환경청 검토 및 보완</p><p class="who">○○지방환경청</p></div><p class="out">산출물<b>평가서 본안 · 보완서</b></p></div>
+<div class=""><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#004445" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" />
+  <path d="m9 12 2 2 4-4" /></svg></span><div class="rule"><p class="when">보완 후 확정</p><p>협의의견 조치계획 수립·통보</p><p class="who">○○시 · 수행기관</p></div><p class="out">산출물<b>조치계획서 · 최종 평가서</b></p></div>
+</div>
+<div class="fd-note" style="position:absolute;left:0;right:0;bottom:0"><b>Note</b><span>계획 추진일정 및 관계기관 협의 결과에 따라 일부 변경될 수 있음 · 자료 : 「환경영향평가법」 제16조 ~ 제18조</span></div>
+</div>
+<div class="fd-bar"><span class="fd-bar-k">KEY MESSAGE</span><p>5단계 중 <em>주민 의견수렴(STEP 03)</em>이 전체 일정의 변수</p><span class="fd-page">7</span></div>
+</div>
+</body>
+</html>

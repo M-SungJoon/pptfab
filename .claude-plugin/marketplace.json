@@ -1,0 +1,17 @@
+{
+  "name": "pptfab",
+  "owner": {
+    "name": "SJ"
+  },
+  "metadata": {
+    "description": "피티팹(PPT-Fab) 디자인 시스템 배포 저장소"
+  },
+  "plugins": [
+    {
+      "name": "pptfab",
+      "source": "./plugins/pptfab",
+      "version": "1.0.0",
+      "description": "보고서형 PPTX를 피티팹 규칙으로 만드는 스킬과 도구"
+    }
+  ]
+}

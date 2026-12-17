@@ -1,0 +1,40 @@
+<!-- @dsCard group="Slides · Content" height=720 width=1280 subtitle="Tabbed cards — tone 1 / tone 2 gradients by meaning group, gradient rule under the tab — + picture-filled figure card" -->
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><title>OverviewCards</title>
+<style>.ov { display:grid; grid-template-columns: 1fr 1fr; gap:28px; height:100%; }
+.ov .col { display:flex; flex-direction:column; gap:18px; }
+.ov .col > div { display:flex; flex-direction:column; flex:1; }
+.ov .fd-card { flex:1; padding:20px 24px; }
+.ov .fd-list { font-size:18px; gap:9px; }
+.fig { height:100%; background-image: linear-gradient(165deg,#F4F0E2 0%,#E5EEE9 100%); }   /* stands in for the map picture that fills the card */
+.fig svg { position:absolute; inset:0; width:100%; height:100%; }
+.fig .river { fill:none; stroke: var(--palette-teal); stroke-width:4.5; stroke-linecap:round; }
+.fig .river2 { fill:none; stroke: var(--chart-4); stroke-width:2.5; }
+.fig .site { fill: var(--palette-deep); stroke:#fff; stroke-width:3; }
+.fig .legend { position:absolute; right:16px; bottom:16px; background: var(--surface-000); border-radius:10px; padding:9px 12px; font-size:14px; color: var(--ink-sub); display:grid; gap:4px; box-shadow: var(--shadow-soft); }
+.fig .legend i { display:inline-block; width:18px; height:4px; border-radius:2px; vertical-align:middle; margin-right:6px; }</style>
+</head>
+<body>
+<div class="fd-slide">
+<div class="fd-header"><span class="fd-tag">Ⅰ 과업의 개요</span><h1>1. 과업의 내용 및 추진경위</h1><div class="fd-logo">CI·Logo<small>CONFIDENTIAL</small></div></div>
+<div class="fd-body no-bar"><div class="ov">
+<div class="col">
+<div><span class="fd-card-tab">과업 개요</span><div class="fd-card"><ul class="fd-list">
+<li><b>과업명</b> : ○○시 소하천정비종합계획 전략환경영향평가</li>
+<li><b>위치</b> : ○○도 ○○시 관내 소하천</li>
+<li><b>과업 규모</b> : <span class="em">총 연장 352.16km, 183개소</span></li>
+<li><b>과업기간</b> : 2025.12 ~ 2028.05</li></ul></div></div>
+<div><span class="fd-card-tab t2">과업 추진계획</span><div class="fd-card"><ul class="fd-list">
+<li><b>2025.12</b> 전략환경영향평가 착수</li>
+<li class="now"><b>2026.02~03</b> 환경영향평가협의회 구성 및 심의요청<ul><li>평가 항목·범위 결정내용 공개</li></ul></li>
+<li><b>2027 상반기</b> 평가서 제출 및 <span class="em">주민설명회</span><ul><li>일간·지역신문 공고, 주민 의견수렴</li></ul></li></ul></div></div>
+</div>
+<div class="fd-pic fig"><span class="fd-pic-k">계획하천 위치도</span>
+<svg viewBox="0 0 560 420" preserveAspectRatio="xMidYMid slice"><path class="river2" d="M250 230 C240 160 200 120 150 60"/><path class="river2" d="M380 268 C400 330 450 360 520 380"/><path class="river" d="M20 330 C120 300 160 220 250 230 S380 300 460 200 S540 90 560 70"/><circle class="site" cx="250" cy="230" r="9"/><circle class="site" cx="460" cy="200" r="9"/></svg>
+<div class="legend"><span><i style="background:var(--palette-teal)"></i>계획 소하천</span><span><i style="background:var(--chart-4)"></i>국가·지방하천</span></div></div>
+</div></div>
+<div class="fd-foot"><span class="fd-page">4</span></div>
+</div>
+</body>
+</html>

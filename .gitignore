@@ -1,0 +1,19 @@
+# build output - attach to GitHub Releases instead of committing
+release/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# per-deck working files the tools write next to a deck
+*.icons.json
+*.logo.json
+
+# OS / editors
+Thumbs.db
+desktop.ini
+.DS_Store
+~$*.pptx
+.vscode/
+.idea/

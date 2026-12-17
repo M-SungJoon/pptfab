@@ -1,0 +1,50 @@
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>피티팹 PPT-Fab</title>
+<style>
+  html, body { margin:0; height:100%; }
+  body { background:var(--surface-000); color:var(--ink); font-family:var(--font-sans); overflow:hidden; }
+  .cover { position:relative; width:960px; height:288px; overflow:hidden; }
+  .art { position:absolute; top:0; left:480px; width:480px; height:288px; overflow:hidden; }
+  .art svg { display:block; width:480px; height:288px; }
+  .slab { fill:var(--brand-fill); }
+  .teal { fill:var(--brand-2); }
+  .amber { fill:var(--accent); }
+  .cream { fill:var(--palette-cream); }
+  .arc { fill:none; stroke:var(--palette-cream); stroke-width:8px; stroke-linecap:butt; }
+  .md { rx:var(--radius-md); }
+  .sm { rx:var(--radius-sm); }
+  .words { position:absolute; left:var(--space-12); bottom:var(--space-8); max-width:440px; }
+  .name { margin:0; font-size:104px; line-height:.95; font-weight:800; letter-spacing:-.03em; color:var(--ink); }
+  .tag { margin:var(--space-3) 0 0 4px; font-size:16px; line-height:20px; color:var(--ink-muted); }
+</style>
+</head>
+<body>
+<div class="cover">
+<div class="art" aria-hidden="true">
+<svg viewBox="0 0 480 288" width="480" height="288">
+<!--
+  blocks      brand-fill slab 224×232 bled off the top (the deep teal people know the decks by) · brand-2 208×200 bled off the right · accent 96×96 once (the one amber idea per slide) · palette-cream disc r48 set on the slab (the paper) — ≈38% of 960×288
+  arrangement one tall slab with satellites, the same blocks the CoverSlide and SectionDivider use; amber overlaps the slab's lower-right corner like the cover's amber square
+  pattern     literal motif — the SectionDivider's quarter-circle: three cream quarter-arcs at a space-12 pitch rising out of the brand-2 block's bottom-left corner
+  scales      sides in space-2 multiples; gutters space-4; arc pitch space-12 (48); corners radius-md on slab and block, radius-sm on the amber square
+-->
+<rect class="slab md" x="40" y="-16" width="224" height="232" rx="8"/>
+<rect class="teal md" x="280" y="56" width="208" height="200" rx="8"/>
+<path class="arc" d="M280 208 A48 48 0 0 1 328 256"/>
+<path class="arc" d="M280 160 A96 96 0 0 1 376 256"/>
+<path class="arc" d="M280 112 A144 144 0 0 1 424 256"/>
+<circle class="cream" cx="112" cy="88" r="48"/>
+<rect class="amber sm" x="200" y="168" width="96" height="96" rx="4"/>
+</svg>
+</div>
+<div class="words">
+<h1 class="name">피티팹<br>PPT-Fab</h1>
+<p class="tag">근거와 숫자로 설득하는 보고서형 프레젠테이션.</p>
+</div>
+</div>
+</body>
+</html>

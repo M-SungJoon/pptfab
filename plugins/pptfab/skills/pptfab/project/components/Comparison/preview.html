@@ -1,0 +1,35 @@
+<!-- @dsCard group="Slides · Content" height=720 width=1280 subtitle="Before → after, base scope vs. extended scope" -->
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><title>Comparison</title>
+<style>.cmp { display:grid; grid-template-columns: 1fr 64px 1.5fr; align-items:stretch; height:100%; }
+.cmp .before { background: var(--surface-200); border-radius: var(--radius-md); padding:24px; display:flex; flex-direction:column; gap:14px; }
+.cmp .before h3, .cmp .after h3 { font-size:15px; font-weight:700; letter-spacing:.06em; color: var(--ink-muted); }
+.cmp .before .big { font-size:24px; font-weight:800; color: var(--ink-sub); }
+.cmp .before .box { margin:auto 0; border:1.5px dashed var(--line-strong); border-radius: var(--radius-md); padding:18px; font-size:17px; color: var(--ink-sub); text-align:center; line-height:1.5; }
+.cmp .arrow { display:flex; align-items:center; justify-content:center; }
+.cmp .arrow svg path { fill: var(--brand-2); }
+.cmp .after { background: var(--surface-000); border:2px solid var(--brand-2); border-radius: var(--radius-lg); padding:24px; box-shadow: var(--shadow-card); display:flex; flex-direction:column; gap:12px; }
+.cmp .after .big { font-size:24px; font-weight:800; color: var(--brand); }
+.row { display:grid; grid-template-columns: 72px 1fr auto; align-items:center; gap:14px; padding:12px 14px; border-radius: var(--radius-md); background: var(--surface-100); font-size:17px; color: var(--ink); }
+.row.base { background: var(--brand-fill); color: var(--on-brand); }
+.row small { color: var(--ink-muted); font-size:14px; }
+.row.base small { color: var(--on-brand); opacity:.85; }
+.row .plus { font-size:14px; font-weight:700; color: var(--accent-ink); }</style>
+</head>
+<body>
+<div class="fd-slide">
+<div class="fd-header"><span class="fd-tag">Ⅱ 과업 수행 현황</span><h1>사후환경영향조사 과업수행 현황</h1><div class="fd-logo">CI·Logo<small>CONFIDENTIAL</small></div></div>
+<div class="fd-body"><div class="cmp">
+<div class="before"><h3>GENERAL SCOPE</h3><p class="big">법적 기본 범위</p><div class="box"><span class="fd-chip line">기본 수행</span><br><br>협의내용 이행을 위한<br>사후환경영향조사<br><small style="color:var(--ink-muted)">협의 기준 조사 · 결과 보고</small></div></div>
+<div class="arrow"><svg width="40" height="56" viewBox="0 0 40 56"><path d="M0 14h20V0l20 28-20 28V42H0z"/></svg></div>
+<div class="after"><h3>OUR SCOPE</h3><p class="big">수행기관 사후환경영향조사 수행 범위</p>
+<div class="row base"><span class="fd-chip accent">기본</span><span>협의내용 이행을 위한 사후환경영향조사</span><small>협의 기준 조사</small></div>
+<div class="row"><span class="fd-chip soft">+ 추가</span><span><b>모니터링위원회</b> 의견 반영</span><span class="plus">추가 수행</span></div>
+<div class="row"><span class="fd-chip soft">+ 추가</span><span><b>공사시 + 운영시</b> 사후환경영향조사 병행</span><span class="plus">추가 수행</span></div>
+<div class="row"><span class="fd-chip soft">+ 추가</span><span>산단계획 1~12차 변경 반영, <b>야간공사·공해 수질기준</b></span><span class="plus">추가 수행</span></div>
+</div></div></div>
+<div class="fd-bar"><span class="fd-bar-k">KEY MESSAGE</span><p>단순 사후환경영향조사를 넘어선 <em>변경협의 + 공사시 + 운영시 병행, 위원회 의견반영</em> 등 연속 수행</p><span class="fd-page">8</span></div>
+</div>
+</body>
+</html>

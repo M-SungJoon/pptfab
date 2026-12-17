@@ -1,0 +1,107 @@
+/* PPT-Fab — slide pattern styles. Canvas 1280×720 = 13.333×7.5in (1px = 0.75pt). */
+/* ── Tones (brand book §3): one hue, gradients by meaning group. Tone 1 = first group, tone 2 = second. ── */
+:root { --fd-fill-1: linear-gradient(90deg, var(--palette-deep) 0%, var(--palette-deep-2) 55%, var(--palette-teal-1) 100%);
+  --fd-fill-2: linear-gradient(90deg, var(--palette-teal-1) 0%, var(--palette-teal-2) 100%);
+  --fd-line-1: linear-gradient(90deg, var(--palette-deep) 0%, var(--palette-deep-2) 35%, var(--palette-teal-2) 70%, var(--palette-mist) 100%);
+  --fd-line-2: linear-gradient(90deg, var(--palette-teal-2) 0%, var(--palette-mist) 70%, rgba(118, 158, 159, .35) 100%);
+  --fd-rule: linear-gradient(90deg, var(--palette-deep) 0%, var(--palette-teal-2) 25%, var(--palette-mist) 55%, var(--line) 100%); }
+body { margin: 0; font-family: var(--font-sans); background: var(--surface-000); color: var(--ink); -webkit-font-smoothing: antialiased; }
+.fd-slide { position: relative; width: var(--slide-width); height: var(--slide-height); overflow: hidden; background: var(--surface-000); color: var(--ink); font-family: var(--font-sans); font-weight: 500; box-sizing: border-box; }
+.fd-slide *, .fd-slide *::before, .fd-slide *::after { box-sizing: border-box; }
+.fd-slide p, .fd-slide h1, .fd-slide h2, .fd-slide h3, .fd-slide ul { margin: 0; }
+
+/* ── Header: section tag (y 22) · 10px gap · title (y 58) · 2px gradient rule (y 107). In PPTX it lives on the chapter master. ── */
+.fd-header { position: absolute; left: var(--space-12); right: var(--space-12); top: 22px; height: 87px; }
+.fd-header::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--fd-rule); }
+.fd-tag { display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 12px; border-radius: var(--radius-pill); background: var(--fd-fill-1); color: var(--on-brand); font-size: 14px; font-weight: 700; letter-spacing: .04em; }
+.fd-header .fd-tag { position: absolute; left: 0; top: 0; }
+.fd-header h1 { position: absolute; left: 0; top: 34px; font-size: 32px; line-height: 1.25; font-weight: 800; letter-spacing: -.02em; color: var(--brand); white-space: nowrap; }
+.fd-logo { position: absolute; right: 0; top: 12px; text-align: right; font-weight: 800; font-size: 20px; letter-spacing: .02em; color: var(--brand); line-height: 1; }
+.fd-logo small { display: block; font-size: 9px; letter-spacing: .12em; font-weight: 600; color: var(--ink-muted); margin-top: 3px; }
+.fd-body { position: absolute; left: var(--space-12); right: var(--space-12); top: 128px; bottom: 80px; }
+.fd-body.no-bar { bottom: 48px; }
+
+/* ── Key-message bar (the reference decks' signature) ── */
+.fd-bar { position: absolute; left: 0; right: 0; bottom: 0; height: var(--slide-message-bar); background: linear-gradient(90deg, var(--palette-deep) 0%, var(--palette-deep) 35%, var(--palette-deep-2) 100%); color: var(--palette-cream); display: flex; align-items: center; padding: 0 var(--space-12); gap: 20px; }
+.fd-bar .fd-bar-k { font-size: 14px; font-weight: 800; letter-spacing: .06em; color: var(--palette-cream); opacity: 1; white-space: nowrap; padding-right: 20px; border-right: 1px solid var(--palette-teal); }
+.fd-bar p { font-size: 21.33px; font-weight: 700; flex: 1; text-align: center; }
+.fd-bar .fd-page { position: absolute; right: var(--space-12); bottom: 16px; font-size: 14px; font-weight: 500; color: var(--palette-cream); opacity: .7; }   /* page number: the same spot as .fd-foot, only the colour changes on the bar */
+.fd-bar em { font-style: normal; color: var(--palette-amber); }
+
+/* ── Footer: page number only, at the right (no source line) ── */
+.fd-foot { position: absolute; left: var(--space-12); right: var(--space-12); bottom: 16px; display: flex; justify-content: flex-end; font-size: 14px; font-weight: 500; color: var(--ink-muted); }
+.fd-page { font-variant-numeric: tabular-nums; }
+
+/* ── Cards & panels ── */
+.fd-card { background: var(--surface-100); border-radius: var(--radius-md); padding: var(--space-6); }
+.fd-card.white { background: var(--surface-000); border: 1px solid var(--line); box-shadow: var(--shadow-card); }
+.fd-card h3 { font-size: 21.33px; line-height: 1.35; font-weight: 800; color: var(--brand); margin-bottom: var(--space-3); }
+.fd-card-tab { display: inline-block; align-self: flex-start; background: var(--fd-fill-1); color: var(--on-brand); font-size: 18.67px; font-weight: 700; padding: 6px 20px 6px 18px; border-radius: 10px 10px 0 0; letter-spacing: .02em; }
+.fd-card-tab + .fd-card { border-radius: 0 0 12px 12px; background: var(--fd-line-1) top / 100% 2px no-repeat, var(--surface-100); box-shadow: var(--shadow-soft); }   /* square top, round bottom, 1.5pt gradient rule under the tab (the rule itself casts no shadow) */
+.fd-card-tab.t2 { background: var(--fd-fill-2); }
+.fd-card-tab.t2 + .fd-card { background: var(--fd-line-2) top / 100% 2px no-repeat, var(--surface-100); }
+
+/* ── Picture fill: the card itself is filled with the image (no frame, no image laid on top) ── */
+.fd-pic { position: relative; border-radius: 12px; background: var(--surface-200) center / cover no-repeat; box-shadow: var(--shadow-picture); overflow: hidden; }
+.fd-pic .fd-pic-k { position: absolute; left: 16px; top: 16px; height: 28px; padding: 0 14px; border-radius: var(--radius-pill); background: var(--fd-fill-1); color: var(--on-brand); font-size: 14px; font-weight: 700; display: inline-flex; align-items: center; }
+/* Bullets are Pretendard private-use glyphs (brand book §7-1): level 1 U+F055 filled square chevron (deep),
+   level 2 U+F045 chevron › (teal-2), level 3 U+F056 small ring (mist). Text is ink at weight 500; hierarchy by weight. */
+.fd-list { list-style: none; padding: 0; display: grid; gap: var(--space-2); font-size: 18.67px; line-height: 1.5; color: var(--ink); font-weight: 500; }
+.fd-list li { position: relative; padding-left: 26px; }
+.fd-list li::before { content: "\F055"; position: absolute; left: 0; top: 0; font-family: Pretendard, sans-serif; font-weight: 400; font-size: 1em; line-height: 1.5; color: var(--palette-deep); }   /* bullet = 100% of the text */
+.fd-list b { color: var(--ink); font-weight: 600; }
+/* importance: b = what the line is about (600) · .em/.hl = the fact that matters (700, brand) · li.now = current step · nested ul = detail */
+.fd-list .hl, .fd-list .em { color: var(--brand); font-weight: 700; }
+.fd-list li.now > b { color: var(--accent-ink); }
+.fd-list ul { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 3px; }
+.fd-list ul li { padding-left: 20px; font-size: 16px; color: var(--ink-sub); }
+.fd-list ul li::before { content: "\F045"; color: var(--palette-teal-2); }
+.fd-list ul ul li::before { content: "\F056"; color: var(--palette-mist); }
+/* numbered (ordered steps only): U+F01D… filled square numbers on the deep ramp */
+.fd-list.num > li:nth-child(1)::before { content: "\F01D"; } .fd-list.num > li:nth-child(2)::before { content: "\F01E"; color: var(--palette-deep-2); }
+.fd-list.num > li:nth-child(3)::before { content: "\F01F"; color: var(--palette-teal-1); } .fd-list.num > li:nth-child(4)::before { content: "\F020"; color: var(--palette-teal-2); }
+.fd-list.num > li:nth-child(5)::before { content: "\F021"; color: var(--palette-teal-2); } .fd-list.num > li:nth-child(6)::before { content: "\F022"; color: var(--palette-teal-2); }
+/* meaning (one symbol per card): done ✓ U+F03C · next → U+F03B · risk ! U+F031 · open question ? U+F032 */
+.fd-list.done > li::before { content: "\F03C"; color: var(--brand-2); }
+.fd-list.next > li::before { content: "\F03B"; }
+.fd-list.risk > li::before { content: "\F031"; color: var(--risk); }
+.fd-list > li.ask::before { content: "\F032"; color: var(--accent-ink); }
+.fd-list .warn { color: var(--risk); font-weight: 700; }
+
+/* ── Chips ── */
+.fd-chip { display: inline-flex; align-items: center; height: 28px; padding: 0 10px; border-radius: var(--radius-sm); font-size: 14px; font-weight: 700; letter-spacing: .02em; white-space: nowrap; }
+.fd-chip.brand { background: var(--fd-fill-1); color: var(--on-brand); }
+.fd-chip.brand.t2 { background: var(--fd-fill-2); }
+.fd-chip.soft { background: var(--brand-tint); color: var(--brand); }
+.fd-chip.accent { background: var(--accent); color: var(--on-accent); }
+.fd-chip.risk { background: var(--risk-tint); color: var(--risk); }
+.fd-chip.line { border: 1px solid var(--line-strong); color: var(--ink-sub); background: var(--surface-000); }
+
+/* ── Subtitle inside the body: icon (or bar mark) + heading. Icon = 30px tone square + 18px cream icon. ── */
+.fd-sub { display: flex; align-items: center; gap: 10px; font-size: 21.33px; font-weight: 800; color: var(--brand); line-height: 1.3; }
+.fd-sub .fd-ic { flex: none; width: 30px; height: 30px; border-radius: 8px; background: var(--fd-fill-1); display: inline-flex; align-items: center; justify-content: center; color: var(--on-brand); font-size: 17px; font-weight: 800; line-height: 1; }
+.fd-sub .fd-ic svg { width: 18px; height: 18px; stroke: var(--on-brand); }   /* a line icon from Assets › Icons (or a new one drawn to the same spec) */
+.fd-sub.t2 .fd-ic { background: var(--fd-fill-2); }
+/* no icon carries the meaning: the same box holds one plain symbol typed as text — ! ? # + − ※ ›, never a boxed glyph */
+.fd-sub small { font-size: 14px; font-weight: 500; color: var(--ink-muted); }
+
+/* ── Table — lifted by its own shadow (PowerPoint: Table Design › Effects › Shadow), square corners: filled head (tone tint), deep rule under it, hairlines between rows, centred ── */
+.fd-table { width: 100%; border-collapse: separate; border-spacing: 0; background: var(--surface-000); box-shadow: var(--shadow-soft); font-size: 16px; line-height: 1.45; color: var(--ink); font-weight: 500; }
+.fd-table th { background: var(--brand-tint); color: var(--brand); font-weight: 700; font-size: 14.67px; padding: 9px 12px; text-align: center; border-bottom: 2px solid var(--palette-deep); }
+.fd-table.t2 th { background: var(--brand-tint-2); border-bottom-color: var(--palette-teal-2); }
+.fd-table.solid th { background: var(--fd-fill-1); color: var(--on-brand); border-bottom: 0; }   /* one key table per slide at most */
+.fd-table td { padding: 11px 12px; border-bottom: 1px solid #EEE9DA; text-align: center; }
+.fd-table tr:last-child td { border-bottom: 0; }
+.fd-table th.l, .fd-table td.l { text-align: left; }   /* left only for bulleted (개조식) cells */
+.fd-table td ul { list-style: none; margin: 0; padding: 0; }
+.fd-table td li { position: relative; padding-left: 14px; }
+.fd-table td li::before { content: "\F055"; position: absolute; left: 0; top: 0; font-family: Pretendard, sans-serif; font-weight: 400; font-size: 1em; color: var(--palette-deep); }
+.fd-table td.k { color: var(--ink); font-weight: 600; }
+.fd-table .em { color: var(--brand); font-weight: 700; }          /* the evidence the title claims — one meaning per table */
+.fd-table .warn { color: var(--risk); font-weight: 700; }         /* real risk only, never decoration */
+.fd-table .num { font-variant-numeric: tabular-nums; }
+
+/* ── Callout · figure source (attached to its figure, never a footer line) ── */
+.fd-cap { font-size: 14px; color: var(--ink-muted); margin-top: 6px; }
+.fd-note { display: flex; gap: 12px; align-items: flex-start; background: var(--accent-tint); border-radius: var(--radius-md); padding: 12px 16px; font-size: 16px; color: var(--ink); }
+.fd-note b { color: var(--accent-ink); white-space: nowrap; }

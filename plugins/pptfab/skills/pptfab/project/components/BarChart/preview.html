@@ -1,0 +1,45 @@
+<!-- @dsCard group="Data" height=720 width=1280 subtitle="Column chart with one highlighted bar + takeaway panel" -->
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><title>BarChart</title>
+<style>.bc { display:grid; grid-template-columns: 1.6fr 1fr; gap:32px; height:100%; }
+.ch { position:relative; }
+.ch svg { width:100%; height:100%; }
+.ch .gl { stroke: var(--line); stroke-width:1; }
+.ch .ax { font-size:14px; fill: var(--ink-muted); font-family: var(--font-sans); }
+.ch .lb { font-size:16px; fill: var(--ink-sub); font-family: var(--font-sans); font-weight:600; }
+.ch .vl { font-size:17px; fill: var(--ink); font-family: var(--font-sans); font-weight:800; }
+.ch .vl.hi { fill: var(--accent-ink); font-size:21.33px; }
+.ch .b1 { fill: var(--chart-5); } .ch .b2 { fill: var(--chart-1); } .ch .b3 { fill: var(--accent); }
+.tk { background: var(--palette-deep); color: var(--palette-cream); border-radius: var(--radius-md); padding:32px; display:flex; flex-direction:column; gap:16px; }
+.tk .k { font-size:15px; font-weight:700; letter-spacing:.08em; color: var(--palette-amber); }
+.tk .big { font-size:64px; font-weight:800; letter-spacing:-.03em; line-height:1; }
+.tk .big span { font-size:26px; color: var(--palette-amber); margin-left:4px; }
+.tk p { font-size:18.67px; line-height:1.55; color: var(--palette-cream); opacity:.88; }
+.tk ul { list-style:none; padding:0; margin-top:auto; display:grid; gap:8px; font-size:16px; color: var(--palette-cream); }
+.tk li::before { content:""; display:inline-block; width:8px; height:8px; border-radius:2px; background: var(--palette-amber); margin-right:10px; }</style>
+</head>
+<body>
+<div class="fd-slide">
+<div class="fd-header"><span class="fd-tag">Ⅵ 용역비 검토</span><h1>용역비 비교 검토</h1><div class="fd-logo">CI·Logo<small>CONFIDENTIAL</small></div></div>
+<div class="fd-body no-bar"><div class="bc">
+<div class="ch"><svg viewBox="0 0 680 440">
+<line class="gl" x1="40" y1="40" x2="680" y2="40"/><line class="gl" x1="40" y1="140" x2="680" y2="140"/><line class="gl" x1="40" y1="240" x2="680" y2="240"/><line class="gl" x1="40" y1="340" x2="680" y2="340"/><line class="gl" x1="40" y1="390" x2="680" y2="390" style="stroke:var(--line-strong)"/>
+<text class="ax" x="0" y="44">15억</text><text class="ax" x="0" y="144">10억</text><text class="ax" x="0" y="244">5억</text><text class="ax" x="8" y="394">0</text>
+<rect class="b1" x="90" y="160" width="70" height="230" rx="4"/><rect class="b2" x="170" y="190" width="70" height="200" rx="4"/>
+<rect class="b1" x="300" y="130" width="70" height="260" rx="4"/><rect class="b2" x="380" y="156" width="70" height="234" rx="4"/>
+<rect class="b1" x="510" y="150" width="70" height="240" rx="4"/><rect class="b3" x="590" y="178" width="70" height="212" rx="4"/>
+<text class="vl" x="125" y="150" text-anchor="middle">11.5</text><text class="vl" x="205" y="180" text-anchor="middle">10.0</text>
+<text class="vl" x="335" y="120" text-anchor="middle">13.0</text><text class="vl" x="415" y="146" text-anchor="middle">11.7</text>
+<text class="vl" x="545" y="140" text-anchor="middle">12.0</text><text class="vl hi" x="625" y="168" text-anchor="middle">10.6</text>
+<text class="lb" x="165" y="420" text-anchor="middle">2026년</text><text class="lb" x="375" y="420" text-anchor="middle">2027년</text><text class="lb" x="585" y="420" text-anchor="middle">2028년</text>
+</svg>
+<div style="position:absolute;right:0;top:0;display:flex;gap:16px;font-size:15px;color:var(--ink-sub)"><span><i style="display:inline-block;width:12px;height:12px;border-radius:2px;background:var(--chart-5);margin-right:6px;vertical-align:-1px"></i>신규 발주</span><span><i style="display:inline-block;width:12px;height:12px;border-radius:2px;background:var(--chart-1);margin-right:6px;vertical-align:-1px"></i>설계변경</span></div>
+</div>
+<div class="tk"><span class="k">3개년 총 절감</span><p class="big">4.2<span>억원</span></p><p>신규 발주 대비 설계변경 시 착수·인수인계 비용이 발생하지 않습니다.</p>
+<ul><li>조사 공백 0일 — 연속 데이터 확보</li><li>협의 창구 일원화</li><li>재조사 비용 미발생</li></ul></div>
+</div></div>
+<div class="fd-foot"><span class="fd-page">10</span></div>
+</div>
+</body>
+</html>

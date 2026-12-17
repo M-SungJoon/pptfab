@@ -1,0 +1,18 @@
+{
+  "name": "pptfab",
+  "version": "1.0.0",
+  "description": "피티팹(PPT-Fab) — 보고서형 PPTX 디자인 시스템과 빌드 도구(브랜드북·토큰·컴포넌트·표지 디자인 17종·글꼴)",
+  "author": {
+    "name": "SJ"
+  },
+  "homepage": "https://github.com/M-SungJoon/pptfab",
+  "repository": "https://github.com/M-SungJoon/pptfab",
+  "license": "MIT",
+  "keywords": [
+    "pptx",
+    "powerpoint",
+    "design-system",
+    "presentation",
+    "korean"
+  ]
+}

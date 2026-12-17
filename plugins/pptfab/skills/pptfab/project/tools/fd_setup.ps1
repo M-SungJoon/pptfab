@@ -1,0 +1,96 @@
+﻿# 피티팹(PPT-Fab) 설치 도우미 - 키트 폴더의 SETUP.cmd를 더블클릭하면 실행됩니다 (브랜드북 §11).
+# 하는 일: ① Python 확인(없으면 winget으로 설치) ② 패키지 설치 ③ 키트의 글꼴 중 없는 것만 현재 사용자에게 설치
+#          ④ (선택) gpt-image 스킬 - 공식 저장소에서 내려받아 설치하고 ChatGPT 로그인을 시작 ⑤ fd_check_setup.py로 점검
+# 관리자 권한이 필요 없습니다. 이미 있는 것은 건너뜁니다. 여러 번 실행해도 됩니다.
+# 주의: Claude 앱 안에서 실행하면 글꼴·파일이 앱 전용 공간에 들어가 PowerPoint가 못 볼 수 있으니, 직접 더블클릭하세요.
+param([switch]$GptImage, [switch]$NoGptImage, [switch]$NoPause, [string]$FontDir)
+
+$ErrorActionPreference = "Stop"
+$Tools = Split-Path -Parent $MyInvocation.MyCommand.Path
+$Project = Split-Path -Parent $Tools
+$Kit = Split-Path -Parent $Project
+if (-not $FontDir) { $FontDir = Join-Path $Kit "fonts" }
+function Say($t, $c = "Gray") { Write-Host $t -ForegroundColor $c }
+function Ask($q) { $a = Read-Host "$q [Y/N]"; return ($a -match '^(y|yes|예|ㅛ)$') }
+function Have($cmd) { return [bool](Get-Command $cmd -ErrorAction SilentlyContinue) }
+function Refresh-Path { $env:Path = [Environment]::GetEnvironmentVariable("Path", "Machine") + ";" + [Environment]::GetEnvironmentVariable("Path", "User") }
+$haveWinget = Have "winget"
+
+Say "`n=== 피티팹(PPT-Fab) 설치 도우미 ===`n" "Cyan"
+
+# ① Python -----------------------------------------------------------------------------------------
+Say "[1/5] Python" "Cyan"
+$py = $null
+foreach ($c in @("python", "py -3")) {
+    try { $v = & ([scriptblock]::Create("$c -c `"import sys; print(sys.version_info >= (3, 9))`"")) 2>$null; if ($v -eq "True") { $py = $c; break } } catch {}
+}
+if (-not $py) {
+    if ($haveWinget -and (Ask "Python 3.12가 없습니다. 지금 설치할까요(현재 사용자, 관리자 권한 불필요)?")) {
+        winget install -e --id Python.Python.3.12 --scope user --accept-package-agreements --accept-source-agreements
+        Refresh-Path
+        foreach ($c in @("python", "py -3")) { try { $v = & ([scriptblock]::Create("$c -c `"print(1)`"")) 2>$null; if ($v -eq "1") { $py = $c; break } } catch {} }
+    }
+    if (-not $py) { Say "  Python을 찾지 못했습니다. python.org에서 3.11 이상을 설치한 뒤(설치 화면에서 'Add python.exe to PATH' 체크) 이 창을 닫고 SETUP.cmd를 다시 실행하세요." "Yellow"; if (-not $NoPause) { Read-Host "Enter를 누르면 닫힙니다" }; exit 1 }
+}
+Say "  OK  $py" "Green"
+
+# ② 패키지 -----------------------------------------------------------------------------------------
+Say "`n[2/5] Python 패키지" "Cyan"
+& ([scriptblock]::Create("$py -m pip install --user --disable-pip-version-check --no-warn-script-location -q -r `"$Tools\requirements.txt`""))
+if ($LASTEXITCODE -ne 0) { Say "  pip 설치에 실패했습니다. 인터넷 연결을 확인하고 다시 실행하세요." "Yellow" } else { Say "  OK  python-pptx · lxml · pillow · numpy" "Green" }
+
+# ③ 글꼴 --------------------------------------------------------------------------------------------
+Say "`n[3/5] 글꼴 (Pretendard · Freesentation · 나눔고딕)" "Cyan"
+$sysFonts = Join-Path $env:WINDIR "Fonts"
+$userFonts = Join-Path $env:LOCALAPPDATA "Microsoft\Windows\Fonts"
+$regKey = "HKCU:\Software\Microsoft\Windows NT\CurrentVersion\Fonts"
+if (-not (Test-Path $FontDir)) {
+    Say "  키트에 fonts 폴더가 없습니다. 관리자에게 새 키트를 받거나 글꼴을 직접 설치하세요." "Yellow"
+} else {
+    Add-Type -Namespace FD -Name Gdi -MemberDefinition '[DllImport("gdi32.dll", CharSet = CharSet.Unicode)] public static extern int AddFontResource(string f);'
+    New-Item -ItemType Directory -Force $userFonts | Out-Null
+    if (-not (Test-Path $regKey)) { New-Item $regKey -Force | Out-Null }
+    $added = 0; $skipped = 0
+    foreach ($f in Get-ChildItem $FontDir -Recurse -File -Include *.ttf, *.otf) {
+        if ((Test-Path (Join-Path $sysFonts $f.Name)) -or (Test-Path (Join-Path $userFonts $f.Name))) { $skipped++; continue }
+        $dst = Join-Path $userFonts $f.Name
+        Copy-Item $f.FullName $dst
+        $kind = if ($f.Extension -ieq ".otf") { "OpenType" } else { "TrueType" }
+        New-ItemProperty -Path $regKey -Name "$($f.BaseName) ($kind)" -Value $dst -PropertyType String -Force | Out-Null
+        [void][FD.Gdi]::AddFontResource($dst)
+        $added++
+    }
+    Say "  OK  새로 설치 ${added}개, 이미 있음 ${skipped}개" "Green"
+    if ($added -gt 0) { Say "  열려 있던 PowerPoint는 다시 시작해야 새 글꼴이 보입니다." "Yellow" }
+}
+
+# ④ gpt-image (선택) ------------------------------------------------------------------------------
+Say "`n[4/5] gpt-image 스킬 (선택 - 새 테마·본문 이미지를 만들 때만 필요, ChatGPT 유료 플랜 필요)" "Cyan"
+$skill = Join-Path $env:USERPROFILE ".claude\skills\gpt-image\SKILL.md"
+if (Test-Path $skill) {
+    Say "  OK  이미 설치되어 있습니다." "Green"
+} elseif ($NoGptImage -or -not ($GptImage -or (Ask "gpt-image 스킬을 설치할까요? (Node.js·Git·Codex CLI도 없으면 함께 설치, 마지막에 ChatGPT 로그인 창이 열립니다)"))) {
+    Say "  건너뜀 - 나중에 SETUP.cmd를 다시 실행하면 설치할 수 있습니다."
+} else {
+    $nodeOk = $false
+    if (Have "node") { $nodeOk = ([int]((node --version) -replace '^v(\d+).*', '$1')) -ge 22 }
+    if (-not $nodeOk -and $haveWinget) { winget install -e --id OpenJS.NodeJS.LTS --scope user --accept-package-agreements --accept-source-agreements; Refresh-Path; if (Have "node") { $nodeOk = ([int]((node --version) -replace '^v(\d+).*', '$1')) -ge 22 } }
+    if (-not (Have "git") -and $haveWinget) { winget install -e --id Git.Git --scope user --accept-package-agreements --accept-source-agreements; Refresh-Path }
+    if (-not $nodeOk -or -not (Have "git")) {
+        Say "  Node.js 22 이상과 Git이 필요합니다(nodejs.org, git-scm.com). 설치 후 SETUP.cmd를 다시 실행하세요." "Yellow"
+    } else {
+        $repo = Join-Path $env:USERPROFILE "gpt-image-skill"
+        if (-not (Test-Path (Join-Path $repo ".git"))) { git clone --depth 1 https://github.com/GENEXIS-AI/gpt-image-skill $repo }
+        # the skill's own installer: links the skill for Claude Code/Codex, installs Codex CLI from OpenAI's installer,
+        # then starts "Sign in with ChatGPT" in the browser - the user signs in there; nothing here sees the account
+        node (Join-Path $repo "gpt-image\scripts\gpt_image.mjs") bootstrap --target all --yes
+        if (Test-Path $skill) { Say "  OK  gpt-image 스킬 설치 완료. Claude Code를 다시 시작하면 보입니다." "Green" }
+        else { Say "  설치 결과를 확인하지 못했습니다. 위 메시지를 확인하세요." "Yellow" }
+    }
+}
+
+# ⑤ 점검 --------------------------------------------------------------------------------------------
+Say "`n[5/5] 점검 (fd_check_setup.py)`n" "Cyan"
+& ([scriptblock]::Create("$py `"$Tools\fd_check_setup.py`""))
+Say ""
+if (-not $NoPause) { Read-Host "Enter를 누르면 닫힙니다" }

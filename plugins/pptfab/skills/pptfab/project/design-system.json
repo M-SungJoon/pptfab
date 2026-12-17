@@ -1,0 +1,662 @@
+{
+  "v": 3,
+  "assetGroups": {
+    "Icons": {
+      "files": {
+        "arrow-right.svg": {
+          "blob": "f5ee39b360da74795946776798987d69",
+          "name": "arrow-right.svg",
+          "size": 249,
+          "type": "image/svg+xml"
+        },
+        "bird.svg": {
+          "blob": "8485182845dd7340ba6fcce01783f213",
+          "name": "bird.svg",
+          "size": 432,
+          "type": "image/svg+xml"
+        },
+        "building-2.svg": {
+          "blob": "78c993114a8aedb013cea5991c2207da",
+          "name": "building-2.svg",
+          "size": 484,
+          "type": "image/svg+xml"
+        },
+        "calendar-days.svg": {
+          "blob": "21f95c686d252bba8734848d50a5467a",
+          "name": "calendar-days.svg",
+          "size": 512,
+          "type": "image/svg+xml"
+        },
+        "chart-column.svg": {
+          "blob": "1faf72c564db91de65b51fe3547a2d8c",
+          "name": "chart-column.svg",
+          "size": 318,
+          "type": "image/svg+xml"
+        },
+        "circle-check.svg": {
+          "blob": "0ee4b08852281a8b7fc425ed91ca83c5",
+          "name": "circle-check.svg",
+          "size": 263,
+          "type": "image/svg+xml"
+        },
+        "clipboard-check.svg": {
+          "blob": "b5781356a7fc160f06946815fe2c7005",
+          "name": "clipboard-check.svg",
+          "size": 376,
+          "type": "image/svg+xml"
+        },
+        "cloud-rain.svg": {
+          "blob": "06833080dfc364a5f3612eda870d769e",
+          "name": "cloud-rain.svg",
+          "size": 349,
+          "type": "image/svg+xml"
+        },
+        "droplets.svg": {
+          "blob": "1fd6e9610bc1f0a281b3c9dc0a3484aa",
+          "name": "droplets.svg",
+          "size": 460,
+          "type": "image/svg+xml"
+        },
+        "factory.svg": {
+          "blob": "1fcd47063396f85d735db2c335b08d28",
+          "name": "factory.svg",
+          "size": 376,
+          "type": "image/svg+xml"
+        },
+        "file-text.svg": {
+          "blob": "46924a7c733e5e1ea3a7b5d63de6d8b8",
+          "name": "file-text.svg",
+          "size": 395,
+          "type": "image/svg+xml"
+        },
+        "fish.svg": {
+          "blob": "e34660886c1dd074cc590dbc9a807daa",
+          "name": "fish.svg",
+          "size": 675,
+          "type": "image/svg+xml"
+        },
+        "flask-conical.svg": {
+          "blob": "3d413e18b61d09bce1c8c0910539e03e",
+          "name": "flask-conical.svg",
+          "size": 383,
+          "type": "image/svg+xml"
+        },
+        "gauge.svg": {
+          "blob": "c61d2df685fc32b37d5bca5f2260ecab",
+          "name": "gauge.svg",
+          "size": 266,
+          "type": "image/svg+xml"
+        },
+        "handshake.svg": {
+          "blob": "a270431c77d7305257ad65508bf1a5db",
+          "name": "handshake.svg",
+          "size": 508,
+          "type": "image/svg+xml"
+        },
+        "hard-hat.svg": {
+          "blob": "2ec3ea054cf9c10cad8cd23831ddddd8",
+          "name": "hard-hat.svg",
+          "size": 390,
+          "type": "image/svg+xml"
+        },
+        "leaf.svg": {
+          "blob": "7933abd905250042b764d6309c09e7e2",
+          "name": "leaf.svg",
+          "size": 356,
+          "type": "image/svg+xml"
+        },
+        "map-pin.svg": {
+          "blob": "824cd3dba6bc8586800e1dc39ffe5562",
+          "name": "map-pin.svg",
+          "size": 349,
+          "type": "image/svg+xml"
+        },
+        "map.svg": {
+          "blob": "d385362102fb8e91d3bd6fc6aaac4348",
+          "name": "map.svg",
+          "size": 509,
+          "type": "image/svg+xml"
+        },
+        "messages-square.svg": {
+          "blob": "106c5da94d7f9f08a44fbd87f3ba4550",
+          "name": "messages-square.svg",
+          "size": 336,
+          "type": "image/svg+xml"
+        },
+        "network.svg": {
+          "blob": "79155e358a3cea08e51f9c155894ee8f",
+          "name": "network.svg",
+          "size": 448,
+          "type": "image/svg+xml"
+        },
+        "recycle.svg": {
+          "blob": "79df0c6cdd9b70ebe1604aa20bbddf03",
+          "name": "recycle.svg",
+          "size": 638,
+          "type": "image/svg+xml"
+        },
+        "scale.svg": {
+          "blob": "e83bc21a8c9e60c73f5c929a587fc2e9",
+          "name": "scale.svg",
+          "size": 434,
+          "type": "image/svg+xml"
+        },
+        "search.svg": {
+          "blob": "30a9ab5d9b8eaf2f1040c3b6bf6f4cc3",
+          "name": "search.svg",
+          "size": 263,
+          "type": "image/svg+xml"
+        },
+        "shield-check.svg": {
+          "blob": "5cb58e886963a2fc1a4f9d0822da7158",
+          "name": "shield-check.svg",
+          "size": 403,
+          "type": "image/svg+xml"
+        },
+        "trees.svg": {
+          "blob": "0dd2116e9d33655f9931da4c75a84da1",
+          "name": "trees.svg",
+          "size": 439,
+          "type": "image/svg+xml"
+        },
+        "triangle-alert.svg": {
+          "blob": "4e2e93ffee5cfddfc2b27080725a6786",
+          "name": "triangle-alert.svg",
+          "size": 338,
+          "type": "image/svg+xml"
+        },
+        "truck.svg": {
+          "blob": "9f8efb76bc6fbc816c2fdcd9eeb4c56a",
+          "name": "truck.svg",
+          "size": 476,
+          "type": "image/svg+xml"
+        },
+        "users.svg": {
+          "blob": "612d0fb97a9cede9f923f925cff3dfbe",
+          "name": "users.svg",
+          "size": 381,
+          "type": "image/svg+xml"
+        },
+        "volume-2.svg": {
+          "blob": "1bc2af5acb907cefe2486530eb3607c9",
+          "name": "volume-2.svg",
+          "size": 469,
+          "type": "image/svg+xml"
+        },
+        "waves.svg": {
+          "blob": "61aa39a1abbc75baf07c296eb4693dbb",
+          "name": "waves.svg",
+          "size": 510,
+          "type": "image/svg+xml"
+        },
+        "wind.svg": {
+          "blob": "9abb92f50b982a9570dc0b69d8a04aa5",
+          "name": "wind.svg",
+          "size": 329,
+          "type": "image/svg+xml"
+        }
+      },
+      "name": "Icons",
+      "order": [
+        "arrow-right.svg",
+        "bird.svg",
+        "building-2.svg",
+        "calendar-days.svg",
+        "chart-column.svg",
+        "circle-check.svg",
+        "clipboard-check.svg",
+        "cloud-rain.svg",
+        "droplets.svg",
+        "factory.svg",
+        "file-text.svg",
+        "fish.svg",
+        "flask-conical.svg",
+        "gauge.svg",
+        "handshake.svg",
+        "hard-hat.svg",
+        "leaf.svg",
+        "map-pin.svg",
+        "map.svg",
+        "messages-square.svg",
+        "network.svg",
+        "recycle.svg",
+        "scale.svg",
+        "search.svg",
+        "shield-check.svg",
+        "trees.svg",
+        "triangle-alert.svg",
+        "truck.svg",
+        "users.svg",
+        "volume-2.svg",
+        "waves.svg",
+        "wind.svg"
+      ],
+      "tile": "xs"
+    },
+    "Images": {
+      "files": {
+        "concept-industrial-site.jpg": {
+          "blob": "9fd5899440bf419bb0a56fbd3ed626aa",
+          "name": "concept-industrial-site.jpg",
+          "size": 666014,
+          "type": "image/jpeg"
+        },
+        "cover-river-valley.jpg": {
+          "blob": "eed5dd48e874bb0b20dc872509ef002e",
+          "name": "cover-river-valley.jpg",
+          "size": 463752,
+          "type": "image/jpeg"
+        }
+      },
+      "name": "Images",
+      "order": [
+        "cover-river-valley.jpg",
+        "concept-industrial-site.jpg"
+      ],
+      "tile": "l"
+    },
+    "Templates": {
+      "files": {
+        "PPT-Fab-Starter.pdf": {
+          "blob": "0ca13a6c39a51ce3d24ecd8167f712a1",
+          "name": "PPT-Fab-Starter.pdf",
+          "size": 1188264,
+          "type": "application/pdf"
+        }
+      },
+      "name": "Templates",
+      "order": [
+        "PPT-Fab-Starter.pdf"
+      ],
+      "tile": "l"
+    },
+    "Themes": {
+      "files": {
+        "estate-agenda.jpg": {
+          "blob": "56888163ac03056535c6e941c33f9c09",
+          "name": "estate-agenda.jpg",
+          "size": 193159,
+          "type": "image/jpeg"
+        },
+        "estate-cover.jpg": {
+          "blob": "7f347822cf4f721b3a4e2cf051469c75",
+          "name": "estate-cover.jpg",
+          "size": 341935,
+          "type": "image/jpeg"
+        },
+        "estate-divider.jpg": {
+          "blob": "28deca67d100cb6098a5d3e3a2f7188f",
+          "name": "estate-divider.jpg",
+          "size": 192504,
+          "type": "image/jpeg"
+        },
+        "general-agenda.jpg": {
+          "blob": "c543e79f90514aac3bb85b98dc19f477",
+          "name": "general-agenda.jpg",
+          "size": 41198,
+          "type": "image/jpeg"
+        },
+        "general-cover.jpg": {
+          "blob": "4d626ac4215e03b68980260fb004a6f4",
+          "name": "general-cover.jpg",
+          "size": 83660,
+          "type": "image/jpeg"
+        },
+        "general-divider.jpg": {
+          "blob": "f53e899ad7222ca94fa0b2c75cb0e354",
+          "name": "general-divider.jpg",
+          "size": 62760,
+          "type": "image/jpeg"
+        },
+        "road-agenda.jpg": {
+          "blob": "76fa310d034ef18dc1ea8a0c2e05f9cd",
+          "name": "road-agenda.jpg",
+          "size": 133480,
+          "type": "image/jpeg"
+        },
+        "road-cover.jpg": {
+          "blob": "58e910b89ede3da8ec596c5c4dfaf03a",
+          "name": "road-cover.jpg",
+          "size": 250454,
+          "type": "image/jpeg"
+        },
+        "road-divider.jpg": {
+          "blob": "20055b7fa1f627e4b67dd3840229240a",
+          "name": "road-divider.jpg",
+          "size": 137672,
+          "type": "image/jpeg"
+        },
+        "airport-agenda.jpg": {
+          "blob": "04ff2b7bfc09926ad39663a2f18ac2bb",
+          "name": "airport-agenda.jpg",
+          "size": 69139,
+          "type": "image/jpeg"
+        },
+        "airport-cover.jpg": {
+          "blob": "721a322bdac3f65d4faeb71c9f2d2313",
+          "name": "airport-cover.jpg",
+          "size": 151382,
+          "type": "image/jpeg"
+        },
+        "airport-divider.jpg": {
+          "blob": "5bae337a34e7eeeebd7682e22ba49395",
+          "name": "airport-divider.jpg",
+          "size": 80164,
+          "type": "image/jpeg"
+        },
+        "defense-agenda.jpg": {
+          "blob": "5dcee0fa6c105893ebd57b2a23742f9b",
+          "name": "defense-agenda.jpg",
+          "size": 98710,
+          "type": "image/jpeg"
+        },
+        "defense-cover.jpg": {
+          "blob": "dfe44abfa6e805c062d8547657860152",
+          "name": "defense-cover.jpg",
+          "size": 189880,
+          "type": "image/jpeg"
+        },
+        "defense-divider.jpg": {
+          "blob": "82da31a1cc12a42da495a7df82739057",
+          "name": "defense-divider.jpg",
+          "size": 114295,
+          "type": "image/jpeg"
+        },
+        "energy-agenda.jpg": {
+          "blob": "f3db92cd705ec3d47b4396dcb297cebd",
+          "name": "energy-agenda.jpg",
+          "size": 83871,
+          "type": "image/jpeg"
+        },
+        "energy-cover.jpg": {
+          "blob": "b3553e6ce8e903d4f8a8cae491033ecc",
+          "name": "energy-cover.jpg",
+          "size": 168526,
+          "type": "image/jpeg"
+        },
+        "energy-divider.jpg": {
+          "blob": "a4655759641c4f07cad0204e8d533bf1",
+          "name": "energy-divider.jpg",
+          "size": 72199,
+          "type": "image/jpeg"
+        },
+        "mountain-agenda.jpg": {
+          "blob": "475152816a72b819791022c07f037168",
+          "name": "mountain-agenda.jpg",
+          "size": 119343,
+          "type": "image/jpeg"
+        },
+        "mountain-cover.jpg": {
+          "blob": "beac22cffed68b11f601127abaf7d175",
+          "name": "mountain-cover.jpg",
+          "size": 242009,
+          "type": "image/jpeg"
+        },
+        "mountain-divider.jpg": {
+          "blob": "f591fd3d163e0b9a468591263dcad81d",
+          "name": "mountain-divider.jpg",
+          "size": 91230,
+          "type": "image/jpeg"
+        },
+        "port-agenda.jpg": {
+          "blob": "05c03fa8cc61ba3133477ce0cade2fb8",
+          "name": "port-agenda.jpg",
+          "size": 97666,
+          "type": "image/jpeg"
+        },
+        "port-cover.jpg": {
+          "blob": "53f066e030d9408f5c67b51096ff2a0a",
+          "name": "port-cover.jpg",
+          "size": 202590,
+          "type": "image/jpeg"
+        },
+        "port-divider.jpg": {
+          "blob": "34fe8d4a1bd594108b42134cfb0ceed3",
+          "name": "port-divider.jpg",
+          "size": 120813,
+          "type": "image/jpeg"
+        },
+        "quarry-agenda.jpg": {
+          "blob": "a90fa8fc5b659c24600fec183dfbfcb2",
+          "name": "quarry-agenda.jpg",
+          "size": 89739,
+          "type": "image/jpeg"
+        },
+        "quarry-cover.jpg": {
+          "blob": "f631763485e22fe39e77d226e59be32e",
+          "name": "quarry-cover.jpg",
+          "size": 180469,
+          "type": "image/jpeg"
+        },
+        "quarry-divider.jpg": {
+          "blob": "8e48432a079c7bf4c9d877718be54b4c",
+          "name": "quarry-divider.jpg",
+          "size": 113158,
+          "type": "image/jpeg"
+        },
+        "rail-agenda.jpg": {
+          "blob": "b323f9e78ebe9b75fc024dc49167e5ec",
+          "name": "rail-agenda.jpg",
+          "size": 109983,
+          "type": "image/jpeg"
+        },
+        "rail-cover.jpg": {
+          "blob": "a72411a18e5c206107c120f5b72d9b57",
+          "name": "rail-cover.jpg",
+          "size": 212913,
+          "type": "image/jpeg"
+        },
+        "rail-divider.jpg": {
+          "blob": "672483dc3f8c4e4e1eee920a5cf7ebc5",
+          "name": "rail-divider.jpg",
+          "size": 122914,
+          "type": "image/jpeg"
+        },
+        "reclaim-agenda.jpg": {
+          "blob": "b60fc70a457d658cee342a89e043b0bb",
+          "name": "reclaim-agenda.jpg",
+          "size": 66548,
+          "type": "image/jpeg"
+        },
+        "reclaim-cover.jpg": {
+          "blob": "ed4614a0443411f7358c91d23d543f54",
+          "name": "reclaim-cover.jpg",
+          "size": 124366,
+          "type": "image/jpeg"
+        },
+        "reclaim-divider.jpg": {
+          "blob": "178fcba90d87d18dd6d01af9bf69127f",
+          "name": "reclaim-divider.jpg",
+          "size": 78551,
+          "type": "image/jpeg"
+        },
+        "river-agenda.jpg": {
+          "blob": "8fbfd046befa6dc9dcd539553e5cb391",
+          "name": "river-agenda.jpg",
+          "size": 105580,
+          "type": "image/jpeg"
+        },
+        "river-cover.jpg": {
+          "blob": "1ea54fcb5f685822c600262d24ba5bc1",
+          "name": "river-cover.jpg",
+          "size": 196254,
+          "type": "image/jpeg"
+        },
+        "river-divider.jpg": {
+          "blob": "43a9ba433c5af3421bc62a024b0cb5fe",
+          "name": "river-divider.jpg",
+          "size": 67604,
+          "type": "image/jpeg"
+        },
+        "sports-agenda.jpg": {
+          "blob": "e260d7035e16eaba25be2e987b06db3f",
+          "name": "sports-agenda.jpg",
+          "size": 106063,
+          "type": "image/jpeg"
+        },
+        "sports-cover.jpg": {
+          "blob": "ece3b5d60f4d9b367c61ce45bd8a3a9b",
+          "name": "sports-cover.jpg",
+          "size": 222017,
+          "type": "image/jpeg"
+        },
+        "sports-divider.jpg": {
+          "blob": "863cb5d7bfad2f1422facd34886ebb38",
+          "name": "sports-divider.jpg",
+          "size": 84116,
+          "type": "image/jpeg"
+        },
+        "tourism-agenda.jpg": {
+          "blob": "4ef432ae309652306be27a921b184b27",
+          "name": "tourism-agenda.jpg",
+          "size": 117788,
+          "type": "image/jpeg"
+        },
+        "tourism-cover.jpg": {
+          "blob": "f6ebf6a3d01370bd600a9af5ac678b51",
+          "name": "tourism-cover.jpg",
+          "size": 222847,
+          "type": "image/jpeg"
+        },
+        "tourism-divider.jpg": {
+          "blob": "21fe20904604b2de856441f701f2777f",
+          "name": "tourism-divider.jpg",
+          "size": 117806,
+          "type": "image/jpeg"
+        },
+        "urban-agenda.jpg": {
+          "blob": "59a962e921f583f80e0b3a609df1755f",
+          "name": "urban-agenda.jpg",
+          "size": 195094,
+          "type": "image/jpeg"
+        },
+        "urban-cover.jpg": {
+          "blob": "8b32d6e070ae7a145328656fe7614a32",
+          "name": "urban-cover.jpg",
+          "size": 357336,
+          "type": "image/jpeg"
+        },
+        "urban-divider.jpg": {
+          "blob": "d9d2f86258f849c0b94e0d51a314502e",
+          "name": "urban-divider.jpg",
+          "size": 180058,
+          "type": "image/jpeg"
+        },
+        "waste-agenda.jpg": {
+          "blob": "24004b61603d5c67729caac7fd0852bf",
+          "name": "waste-agenda.jpg",
+          "size": 96613,
+          "type": "image/jpeg"
+        },
+        "waste-cover.jpg": {
+          "blob": "f87dc9bba5a54d470ca6467ea340d411",
+          "name": "waste-cover.jpg",
+          "size": 198981,
+          "type": "image/jpeg"
+        },
+        "waste-divider.jpg": {
+          "blob": "2b087da16d3e00371b114cd52abd9209",
+          "name": "waste-divider.jpg",
+          "size": 173174,
+          "type": "image/jpeg"
+        },
+        "water-agenda.jpg": {
+          "blob": "c5ffe792b64fc86732858b2f96b93989",
+          "name": "water-agenda.jpg",
+          "size": 101341,
+          "type": "image/jpeg"
+        },
+        "water-cover.jpg": {
+          "blob": "83ac890bb8a3715abc947208388e2a08",
+          "name": "water-cover.jpg",
+          "size": 209350,
+          "type": "image/jpeg"
+        },
+        "water-divider.jpg": {
+          "blob": "ef35b311dd12af41d66775c5a5a3b152",
+          "name": "water-divider.jpg",
+          "size": 89102,
+          "type": "image/jpeg"
+        }
+      },
+      "name": "Themes",
+      "order": [
+        "general-cover.jpg",
+        "general-agenda.jpg",
+        "general-divider.jpg",
+        "road-cover.jpg",
+        "road-agenda.jpg",
+        "road-divider.jpg",
+        "estate-cover.jpg",
+        "estate-agenda.jpg",
+        "estate-divider.jpg",
+        "urban-cover.jpg",
+        "urban-agenda.jpg",
+        "urban-divider.jpg",
+        "energy-cover.jpg",
+        "energy-agenda.jpg",
+        "energy-divider.jpg",
+        "port-cover.jpg",
+        "port-agenda.jpg",
+        "port-divider.jpg",
+        "water-cover.jpg",
+        "water-agenda.jpg",
+        "water-divider.jpg",
+        "rail-cover.jpg",
+        "rail-agenda.jpg",
+        "rail-divider.jpg",
+        "airport-cover.jpg",
+        "airport-agenda.jpg",
+        "airport-divider.jpg",
+        "river-cover.jpg",
+        "river-agenda.jpg",
+        "river-divider.jpg",
+        "reclaim-cover.jpg",
+        "reclaim-agenda.jpg",
+        "reclaim-divider.jpg",
+        "tourism-cover.jpg",
+        "tourism-agenda.jpg",
+        "tourism-divider.jpg",
+        "mountain-cover.jpg",
+        "mountain-agenda.jpg",
+        "mountain-divider.jpg",
+        "sports-cover.jpg",
+        "sports-agenda.jpg",
+        "sports-divider.jpg",
+        "waste-cover.jpg",
+        "waste-agenda.jpg",
+        "waste-divider.jpg",
+        "defense-cover.jpg",
+        "defense-agenda.jpg",
+        "defense-divider.jpg",
+        "quarry-cover.jpg",
+        "quarry-agenda.jpg",
+        "quarry-divider.jpg"
+      ],
+      "tile": "l"
+    }
+  },
+  "blobs": {},
+  "createdOnFiles": {
+    "at": "2026-12-09T09:00:00Z",
+    "v": 1
+  },
+  "docs": {
+    "readme": "project/README.md",
+    "sections": [
+      "project/image-generation.md"
+    ]
+  },
+  "groups": [
+    "Templates",
+    "Themes",
+    "Images",
+    "Icons"
+  ],
+  "lastChange": "카드 상단 탭 글자 크기를 카드 본문과 같은 14pt(18.67px)로 변경",
+  "layout": "files",
+  "libraries": [],
+  "namespace": "PPTFab",
+  "sections": {},
+  "title": "피티팹 PPT-Fab"
+}

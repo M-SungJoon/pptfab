@@ -1,0 +1,40 @@
+<!-- @dsCard group="Data" height=720 width=1280 subtitle="Quarterly schedule (예정공정표)" -->
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><title>GanttSchedule</title>
+<style>.gt { border:1px solid var(--line); border-radius: var(--radius-md); overflow:hidden; }
+.gh, .gr { display:grid; grid-template-columns: 300px 1fr; }
+.gh { background: var(--brand-fill); color: var(--on-brand); font-size:15px; font-weight:700; }
+.gh .gl { padding:10px 16px; display:flex; align-items:center; }
+.gh .years { display:grid; grid-template-columns: 4fr 4fr 2fr; }
+.gh .years span { text-align:center; padding:6px 0; border-left:1px solid var(--palette-teal); }
+.gh .qs { display:grid; grid-template-columns: repeat(10, 1fr); font-weight:600; font-size:14px; background: var(--palette-teal); }
+.gh .qs span { text-align:center; padding:4px 0; border-left:1px solid var(--palette-deep); }
+.gr { border-top:1px solid var(--line); font-size:16px; color: var(--ink); }
+.gr:nth-child(even) { background: var(--surface-100); }
+.gr .gl { padding:14px 16px; font-weight:600; }
+.gr.sub .gl { padding-left:32px; font-weight:400; color: var(--ink-sub); }
+.gc { display:grid; grid-template-columns: repeat(10, 1fr); align-items:center; background-image: repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px calc(100% / 10)); padding:0; }
+.seg { height:22px; border-radius: var(--radius-sm); font-size:13px; font-weight:700; color: var(--on-brand); display:flex; align-items:center; justify-content:center; margin:0 3px; }
+.seg.a { background: var(--chart-1); } .seg.b { background: var(--chart-2); } .seg.c { background: var(--accent); color: var(--on-accent); } .seg.d { background: var(--chart-5); color: var(--ink); }</style>
+</head>
+<body>
+<div class="fd-slide">
+<div class="fd-header"><span class="fd-tag">Ⅱ 과업 수행 계획</span><h1>3. 예정공정표</h1><div class="fd-logo">CI·Logo<small>CONFIDENTIAL</small></div></div>
+<div class="fd-body"><div class="gt">
+<div class="gh"><span class="gl">구 분</span><div><div class="years"><span>1년차 (2026)</span><span>2년차 (2027)</span><span>3년차 (2028)</span></div><div class="qs"><span>1/4</span><span>2/4</span><span>3/4</span><span>4/4</span><span>1/4</span><span>2/4</span><span>3/4</span><span>4/4</span><span>1/4</span><span>2/4</span></div></div></div>
+<div class="gr"><span class="gl">1. 사업 개요 파악</span><div class="gc"><span class="seg a" style="grid-column:1 / span 1"></span></div></div>
+<div class="gr"><span class="gl">2. 평가준비서 작성</span><div class="gc"><span class="seg a" style="grid-column:1 / span 2"></span></div></div>
+<div class="gr"><span class="gl">3. 환경영향평가협의회 심의</span><div class="gc"><span class="seg b" style="grid-column:2 / span 1"></span></div></div>
+<div class="gr"><span class="gl">4. 환경현황조사 및 분석</span><div class="gc"><span class="seg a" style="grid-column:3 / span 2"></span></div></div>
+<div class="gr sub"><span class="gl">· 환경질 측정</span><div class="gc"><span class="seg b" style="grid-column:3 / span 1">1차</span><span class="seg b" style="grid-column:5 / span 1">2차</span></div></div>
+<div class="gr sub"><span class="gl">· 동·식물상 조사</span><div class="gc"><span class="seg b" style="grid-column:3 / span 1">춘계</span><span class="seg b" style="grid-column:4 / span 1">동계</span><span class="seg b" style="grid-column:6 / span 1">하계</span></div></div>
+<div class="gr"><span class="gl">5. 평가서 초안 작성·제출</span><div class="gc"><span class="seg a" style="grid-column:6 / span 2"></span></div></div>
+<div class="gr"><span class="gl">6. 주민 등 의견수렴 (설명회)</span><div class="gc"><span class="seg c" style="grid-column:7 / span 1">설명회</span></div></div>
+<div class="gr"><span class="gl">7. 평가서 본안 협의</span><div class="gc"><span class="seg a" style="grid-column:8 / span 2"></span></div></div>
+<div class="gr"><span class="gl">8. 보완 및 최종보고서 제출</span><div class="gc"><span class="seg d" style="grid-column:9 / span 2">예비</span></div></div>
+</div></div>
+<div class="fd-foot"><span class="fd-page">9</span></div>
+</div>
+</body>
+</html>
