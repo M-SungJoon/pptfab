@@ -33,6 +33,33 @@ Windows 10/11 · PowerPoint 데스크톱 · Python 3.10 이상(없으면 설치 
 
 > claude.ai(웹)만 쓴다면 `pptfab-skill.zip`을 *설정 › 기능 › 스킬*에 올립니다. PowerPoint가 없는 환경이라 초안 PPTX까지만 만듭니다.
 
+## AI에게 설치 맡기기
+
+아래 프롬프트를 AI 앱(Claude · Codex · Antigravity 등)에 그대로 붙여 넣습니다. **`INSTALL.cmd`는 AI가 아니라 직접 더블클릭**합니다 — 앱 안에서 실행하면 그 앱 전용 공간에 설치되어 다른 앱과 PowerPoint가 키트 · 글꼴을 못 볼 수 있습니다.
+
+**① 설치**
+
+```
+피티팹(PPT-Fab)을 설치하려고 해.
+1. https://github.com/M-SungJoon/pptfab/releases/latest/download/pptfab-skill.zip 을 내 다운로드 폴더에 받아서 압축을 풀어 줘.
+2. 풀린 pptfab 폴더를 탐색기로 열어 줘.
+3. INSTALL.cmd는 네가 실행하지 말고, 내가 직접 더블클릭하라고 안내해 줘.
+```
+
+**② 설치 확인** — `INSTALL.cmd`가 끝나면 AI 앱을 새로 시작한 뒤:
+
+```
+피티팹이 제대로 설치됐는지 확인해 줘. %LOCALAPPDATA%\pptfab\VERSION 버전을 알려 주고, python "%LOCALAPPDATA%\pptfab\project\tools\fd_check_setup.py" 를 실행해서 MISSING 항목이 있으면 알려 줘.
+```
+
+**③ 처음 써 보기** — 아무 프로젝트 폴더에서:
+
+```
+피티팹으로 착수보고 PPT 만들어 줘. 구성은 sample.pptx, 내용은 memo.docx
+```
+
+Codex나 Antigravity가 피티팹을 알아듣지 못하면 ③ 앞에 `%LOCALAPPDATA%\pptfab\AGENTS.md를 읽고 그대로 따라 줘.`를 붙입니다(Antigravity는 `GEMINI.md`). 다운로드 링크는 늘 최신 릴리스를 가리키므로 버전이 바뀌어도 프롬프트는 그대로입니다.
+
 ## 쓰기
 
 아무 프로젝트 폴더에서:
