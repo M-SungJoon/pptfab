@@ -29,6 +29,7 @@ from pptx.chart.data import CategoryChartData
 from pptx.enum.chart import XL_CHART_TYPE, XL_LEGEND_POSITION, XL_LABEL_POSITION
 from lxml import etree
 import fd_master as FM
+import fd_layouts as FL                        # layout (FD_LAYOUT, brand book §2-2): cover · agenda · divider blocks + body zone
 from fd_master import (px, H, ns, A, rect, text, pic_fill, FONT, NOTEBG, DEEP, TEAL, AMBER, CREAM, INK, SUB, MUTED, LINE, S200,
                        TINT, SAGE, SAND, RISK, RTINT, NIGHT, ACCINK, ATINT, TRACK, TINT2, TEAL2, TONE, LTONE, RAMP, RAMP5, SOFT1, SOFT2, ROWLINE, ONACC,
                        ONSURF, ONSURF2, ONSURF3, HILITE, ACCBAR, ONACCBAR, PHOTOSH, grad, grad_line, weight, BULLET, MARK, NUM)
@@ -44,56 +45,83 @@ OUT = _a[0] if _a else str(ROOT / "PPT-Fab-Starter.pptx")
 THEME = "general"   # 표지 디자인(사업유형별 17종): general | road | estate | urban | energy | port | water | rail | airport | river | reclaim | tourism | mountain | sports | waste | defense | quarry (ThemeSet)
 
 prs = FM.new()
-CHAPTERS = [("Ⅰ", "과업의 개요"), ("Ⅱ", "과업 수행 계획"), ("Ⅲ", "리스크·용역비 검토")]
-L = FM.build(prs, CHAPTERS, theme=THEME, logo=bool(LOGO))
+# chapters: (numeral, name, sub-items) — sub-items feed the agenda and the editorial rail
+CHAPTERS = [("Ⅰ", "과업의 개요", ["과업의 내용 및 추진경위", "환경현황 조사 항목"]),
+            ("Ⅱ", "과업 수행 계획", ["과업 협의절차", "법정 절차도", "두 갈래 절차도"]),
+            ("Ⅲ", "리스크·용역비 검토", ["처분 사례로 본 리스크", "용역비 비교 검토"])]
+DOC = "○○시 소하천정비종합계획 전략환경영향평가"
+INFO = dict(badge="착수보고", eye="STRATEGIC EIA · 2026", title=("○○시 소하천정비종합계획", "전략환경영향평가"), sub="과업 착수보고회",
+            meta=[("DATE", "2026. 02. 25."), ("CLIENT", "○○도 ○○시"), ("VERSION", "v1.0")], doc=DOC)
+FL.set_logos(light=LOGO, dark=LOGO_DARK)
+L = FM.build(prs, CHAPTERS, theme=THEME, logo=bool(LOGO), doc=DOC)
 BODY, BAR, DIV = "본문", "본문 + 키 메시지", "간지"
+SK = FL.SK                                     # the chosen layout's cover · agenda · divider blocks
+ICON_SLOTS = []                                # [slide, icon, x, y, size, on] — placed by fd_finish.ps1
 
 def notes(s, t): s.notes_slide.notes_text_frame.text = t
 
-def divider_items(s, items):
-    text(s, 64, 470, 600, 140, [((n + "   ", {'color': HILITE, 'bold': True}), (t, {})) for n, t in items], size=16, color=ONSURF2, spacing=1.5)
+# Body data for the five patterns a layout draws in its own design (FD_LAYOUT ≠ default; fd_bodies.py, brand book §2-2).
+# The default layout draws the same content with the blocks below. **text** = emphasis run.
+PAT = {
+    "ov": dict(info=[("과업명", "○○시 소하천정비종합계획 전략환경영향평가"), ("위치", "○○도 ○○시 관내 소하천"),
+                     ("과업 규모", "**총 연장 352.16km, 183개소**"), ("과업기간", "2025.12 ~ 2028.05")],
+               plan=[("2025.12", "전략환경영향평가 착수"), ("2026.02~03", "환경영향평가협의회 구성 및 심의요청", "평가 항목·범위 결정내용 공개", True),
+                     ("2027 상반기", "평가서 제출 및 **주민설명회**", "일간·지역신문 공고, 주민 의견수렴")],
+               stats=[("총 연장", "352.16", "km"), ("대상 소하천", "183", "개소"), ("과업기간", "30", "개월")],
+               img=sample_image("concept-industrial-site"), cap="개념도 · 이미지: AI 생성", cap_e="과업 대상지 개념도"),
+    "sv": dict(items=[("수질", ["하천수질 7항목 · 저질 5항목", "분기 1회 측정"], "6", "지점", False, "droplets"),
+                      ("대기질", ["비산먼지 · PM10 · PM2.5", "공사 구역 경계"], "6", "지점", False, "wind"),
+                      ("소음·진동", ["주간 · 야간 등가소음도", "방음벽 효과 검증"], "8", "지점", True, "volume-2"),
+                      ("동·식물상", ["법정보호종 이식 모니터링", "춘계 · 하계 · 동계"], "2", "구간", False, "trees")]),
+    "pr": dict(steps=[("평가준비서 작성", "3개월", "평가항목·범위 설정, 대안 검토", "○○시 · 수행기관", "평가준비서", False, "file-text"),
+                      ("평가협의회 심의", "1개월", "평가 항목 등 결정내용 공개", "환경영향평가협의회", "심의 결과 · 결정내용 공개문", False, "users"),
+                      ("초안 공람·설명회", "20~40일", "일간·지역신문 공고, 주민 의견수렴", "○○시 → 주민", "평가서 초안 · 설명회 자료", True, "messages-square"),
+                      ("평가서 본안 협의", "30일", "지방환경청 검토 및 보완", "○○지방환경청", "평가서 본안 · 보완서", False, "handshake"),
+                      ("협의의견 반영·완료", "보완 후 확정", "협의의견 조치계획 수립·통보", "○○시 · 수행기관", "조치계획서 · 최종 평가서", False, "circle-check")],
+               note="계획 추진일정 및 관계기관 협의 결과에 따라 일부 변경될 수 있음 · 근거 「환경영향평가법」 제16조 ~ 제18조"),
+    "wf": dict(lanes=["약식전략환경영향평가", "기후변화영향평가"],
+               steps=[("평가준비서 작성", "환경영향평가협의회 구성 · 심의"), ("평가항목 · 범위 등 결정내용 공개", ""),
+                      ("약식전략환경영향평가서 제출", "작성 및 제출(협의요청)"), ("평가서 공람 및 설명회 공고", "주민설명회 개최", True),
+                      ("주민 등의 의견 접수 및 취합", "관계기관 · 주민의견 수렴결과 통보"), ("보완보고서 제출", "의견 발생 시", False, True),
+                      ("협의내용 통보", ""), ("최종보고서 제출", "최종보고서 작성 및 제출")],
+               actors=[(1, 2, "계획수립기관", "○○시"), (3, 1, "○○시 → 관계기관", "○○지방환경청 · ○○도 · ○○시"),
+                       (4, 3, "주민공람 및 설명회", "공람 20~40일 · 일간 · 지역신문 공고"), (7, 2, "검토기관", "전문검토기관 등 · 30일 이내(10일 연장 가능)")],
+               climate=[(1, 1, "기후변화영향평가 내용 포함", "기후분야 위원 추천"), (3, 1, "기후변화영향평가서(별책)", "제출 및 의견수렴"),
+                        (4, 1, "기후변화영향평가 포함하여 추진", "공청회(필요 시)"), (8, 1, "협의내용 반영결과 통보", "기후변화영향평가 포함 이행 · 관리")],
+               note="검토기관 30일 이내(10일 연장 가능) · 공휴일 · 토요일 · 보완기간 제외"),
+    "rk": dict(cap=("처분 사례", "최근 6건 · 예시 데이터"), head=["사업", "연도", "발생한 문제", "원인", "처분"],
+               rows=[("A 일반산단", "2026", "운영시 사후조사 누락", "공사시 종료 → **운영시 전환 후 미착수**", "과태료"),
+                     ("B 일반산단", "2023", "운영시 사후조사 누락", "준공 후 **관리 주체 이관 · 담당자 교체**", "과태료"),
+                     ("C 일반산단", "2020", "운영시 사후조사 일부 누락", "공사사 → 운영사 **수행업체 변경** 후 누락", "고발 + 벌금"),
+                     ("D 농공단지", "2020", "운영시 사후조사 누락", "공사사 → 운영사 **수행업체 변경** 후 누락", "고발"),
+                     ("E 일반산단", "2020", "운영시 사후조사 누락", "공사사 → 운영사 **수행업체 변경** 후 누락", "형사고발", True),
+                     ("F 일반산단", "2020", "운영시 사후조사 중단", "사업자 교체 과정에서 누락", "고발")],
+               stats=[("5", "/ 6건", "수행사 · 관리주체 교체 직후 발생"), ("4", "건", "고발 이상 처분 (과태료 2건 외)"), ("4", "건", "2020년 한 해에 집중")],
+               src="자료: 처분 사례 예시 데이터"),
+}
 
-def cover_text(s, sub_color):
-    c = rect(s, 64, 60, 92, 28, ACCBAR, MSO_SHAPE.ROUNDED_RECTANGLE, radius=4)
-    text(s, 0, 0, 0, 0, "착수보고", size=11, color=ONACCBAR, bold=True, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE, shape=c)
-    text(s, 172, 60, 400, 28, "STRATEGIC EIA · 2026", size=12, color=HILITE, bold=True, anchor=MSO_ANCHOR.MIDDLE)
-    text(s, 64, 220, 820, 160, ["○○시 소하천정비종합계획", "전략환경영향평가"], size=45, color=ONSURF, bold=True, spacing=1.1)
-    text(s, 64, 400, 700, 32, "과업 착수보고회", size=18, color=sub_color, bold=True)
-    for i, (k, v) in enumerate([("DATE", "2026. 02. 25."), ("CLIENT", "○○도 ○○시"), ("VERSION", "v1.0")]):
-        text(s, 64 + i * 180, 592, 170, 56, [((k, {'size': 10.5, 'color': HILITE, 'bold': True}),), ((v, {'size': 14, 'color': ONSURF2}),)], spacing=1.3)
-
-# 1 Cover — theme image + shade live on the layout '표지'
+# 1 Cover — theme image + shade live on the layout '표지'; the text block is the layout's own (FL.SK.cover)
 s = FM.add(prs, L["공통"]["표지"])
-cover_text(s, ONSURF3)
-rect(s, 64, 452, 64, 4, ACCBAR)
-if LOGO_DARK: FM.logo_slot(s, 1064, 614, 152, 40, "Logo slot (dark)")     # reverse CI only; no reverse → no cover logo
-elif not LOGO: text(s, 1000, 618, 216, 30, "CI·Logo", size=16.5, color=ONSURF, bold=True, align=PP_ALIGN.RIGHT)
+SK.cover(s, INFO, ICON_SLOTS)
 notes(s, "CoverSlide — 배경(표지 디자인 그림 + 왼쪽 그라데이션)은 공통 마스터의 '표지' 레이아웃에 있습니다. 표지 디자인을 바꾸려면 보기 › 슬라이드 마스터에서 그림 'Theme cover'를 그림 바꾸기. 내부 발표는 정보 칸을 DATE · 부서 · 발표자로.")
 
 # 1b CoverPhoto — layout '표지 사진' is an empty dark ground; the photo and its gradient are slide content
 s = FM.add(prs, L["공통"]["표지 사진"])
 s.shapes.add_picture(str(sample_image("cover-river-valley")), 0, 0, px(1280), px(720))
 FM.shade(s, 0, 0, 1280, 720, ((0, 94), (38, 82), (62, 35), (80, 0)), col=PHOTOSH)
-cover_text(s, ONSURF)
+FL.Default().cover_text(s, INFO, ONSURF)       # photo cover: the same text block in every layout
 rect(s, 64, 468, 96, 4, ACCBAR)
 text(s, 976, 692, 256, 18, "이미지: AI 생성", size=10.5, color=ONSURF, align=PP_ALIGN.RIGHT)
 notes(s, "CoverPhoto — 배경은 덱마다 내용에 맞춰 cover 슬롯으로 생성(image-generation.md). 왼쪽 그라데이션: #004445 투명도 6%→18%→65%→100%.")
 
 # 2 Agenda — strip of the theme cover, 'Contents' and the rules live on the layout '목차'
 s = FM.add(prs, L["공통"]["목차"])
-items = [("Ⅰ", "과업의 개요", "과업의 내용 및 추진경위 · 환경현황 조사 항목"), ("Ⅱ", "과업 수행 계획", "과업 협의절차 · 법정 절차도 · 두 갈래 절차도"), ("Ⅲ", "리스크·용역비 검토", "처분 사례로 본 리스크 · 용역비 비교 검토")]
-RH = 176                                                   # row pitch: 3 rows end at y 648 (no empty band)
-for i, (n, t, sub) in enumerate(items):
-    y = 120 + i * RH
-    text(s, 480, y + 50, 80, 60, n, size=33, color=ACCINK, bold=True)
-    text(s, 576, y + 48, 640, 40, t, size=24, color=DEEP, bold=True)
-    text(s, 576, y + 96, 640, 28, sub, size=14, color=SUB)
-    rect(s, 480, y + RH, 736, 1, LINE)
+SK.agenda(s, CHAPTERS, ICON_SLOTS)
 notes(s, "AgendaSlide — 왼쪽 패널(표지 디자인 그림 띠)과 'Contents'는 공통 마스터의 '목차' 레이아웃에 있습니다. 장 제목은 장 마스터 이름과 같게. 항목 수가 바뀌면 행 간격을 조정해 마지막 선이 y 640~660px에 오게 합니다(§7-2).")
 
 # 3 Section divider Ⅰ — number, art and the CHAPTER label live on the chapter's '간지' layout; title = placeholder
 s = FM.add(prs, L[0][DIV], title="과업의 개요")
-divider_items(s, [("1.1", "과업의 내용 및 추진경위"), ("1.2", "환경현황 조사 항목")])
+SK.divider(s, [("1.1", "과업의 내용 및 추진경위"), ("1.2", "환경현황 조사 항목")])
 notes(s, "SectionDivider — 장 마스터 'Ⅰ 과업의 개요'의 '간지' 레이아웃: 표지 디자인의 간지 그림, CHAPTER, 장 번호(앰버). 장 제목은 제목 개체 틀, 하위 목차(최대 4줄)만 슬라이드에 씁니다.")
 
 # 4 Overview cards + picture-filled figure card
@@ -220,37 +248,38 @@ def data_table(s, x, y, w, rows, widths, hh=40, rh=56, tone=1, solid=False, left
     return gt
 
 s = FM.add(prs, L[0][BAR], title="1. 과업의 내용 및 추진경위", message=("착수 후 ", "30개월 내 협의 완료", " — 2026년 3분기 현장조사 집중"))
-card(s, 48, 128, 578, 240, "과업 개요", [
-    (0, [("과업명", 'lead'), (" : ○○시 소하천정비종합계획 전략환경영향평가", 'body')]),
-    (0, [("위치", 'lead'), (" : ○○도 ○○시 관내 소하천", 'body')]),
-    (0, [("과업 규모", 'lead'), (" : ", 'body'), ("총 연장 352.16km, 183개소", 'em')]),
-    (0, [("과업기간", 'lead'), (" : 2025.12 ~ 2028.05", 'body')])])
-card(s, 48, 388, 578, 252, "과업 추진계획", tone=2, items=[
-    (0, [("2025.12", 'lead'), ("  전략환경영향평가 착수", 'body')]),
-    (0, [("2026.02~03", 'now'), ("  환경영향평가협의회 구성 및 심의요청", 'body')]),
-    (1, [("평가 항목·범위 결정내용 공개", 'sub')]),
-    (0, [("2027 상반기", 'lead'), ("  평가서 제출 및 ", 'body'), ("주민설명회", 'em')]),
-    (1, [("일간·지역신문 공고, 주민 의견수렴", 'sub')])])
-pic_fill(s, 654, 128, 578, 486, sample_image("concept-industrial-site"), name="Picture card · 개념도")
-chip = grad(rect(s, 670, 144, 84, 28, DEEP, MSO_SHAPE.ROUNDED_RECTANGLE, radius=14), TONE[1])
-text(s, 0, 0, 0, 0, "개념도", size=10.5, color=CREAM, bold=True, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE, shape=chip)
-text(s, 654, 620, 578, 18, "이미지: AI 생성", size=10.5, color=MUTED, align=PP_ALIGN.RIGHT)
+if not SK.body(s, "ov", PAT["ov"], ICON_SLOTS):      # the layout's own design (fd_bodies), else the default
+    card(s, 48, 128, 578, 240, "과업 개요", [
+        (0, [("과업명", 'lead'), (" : ○○시 소하천정비종합계획 전략환경영향평가", 'body')]),
+        (0, [("위치", 'lead'), (" : ○○도 ○○시 관내 소하천", 'body')]),
+        (0, [("과업 규모", 'lead'), (" : ", 'body'), ("총 연장 352.16km, 183개소", 'em')]),
+        (0, [("과업기간", 'lead'), (" : 2025.12 ~ 2028.05", 'body')])])
+    card(s, 48, 388, 578, 252, "과업 추진계획", tone=2, items=[
+        (0, [("2025.12", 'lead'), ("  전략환경영향평가 착수", 'body')]),
+        (0, [("2026.02~03", 'now'), ("  환경영향평가협의회 구성 및 심의요청", 'body')]),
+        (1, [("평가 항목·범위 결정내용 공개", 'sub')]),
+        (0, [("2027 상반기", 'lead'), ("  평가서 제출 및 ", 'body'), ("주민설명회", 'em')]),
+        (1, [("일간·지역신문 공고, 주민 의견수렴", 'sub')])])
+    pic_fill(s, 654, 128, 578, 486, sample_image("concept-industrial-site"), name="Picture card · 개념도")
+    chip = grad(rect(s, 670, 144, 84, 28, DEEP, MSO_SHAPE.ROUNDED_RECTANGLE, radius=14), TONE[1])
+    text(s, 0, 0, 0, 0, "개념도", size=10.5, color=CREAM, bold=True, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE, shape=chip)
+    text(s, 654, 620, 578, 18, "이미지: AI 생성", size=10.5, color=MUTED, align=PP_ALIGN.RIGHT)
 notes(s, "OverviewCards — 탭 카드: 카드는 '양쪽 모서리가 둥근 사각형'(위 0 · 아래 12px), 탭과 카드 경계에 1.5pt 그라데이션 가로선(Card rule, 효과 없음). 탭·선은 의미 묶음별 톤: 과업 개요 = 톤 1(#004445→#0D5054→#206664), 추진계획 = 톤 2(#206664→#347C73). 대등한 카드끼리는 같은 톤. 카드 본문은 도형 하나의 텍스트(기본 글머리 기호). 수준 1 Pretendard F055 #004445 14pt, 수준 2 F045 #347C73 12pt(기호 크기 100%), 서식은 도형 목록 스타일에 있어 Enter·Tab·Shift+Tab으로 위계 유지. 오른쪽 그림은 둥근 사각형으로 자른 그림 하나(Picture card, 그림자 투명도 60%·흐리게 3pt·45°·간격 2pt) — 위치도·사진으로 바꾸려면 그림 바꾸기, 맞추기는 그림 서식 › 자르기(그림 위치·자르기 위치 모두 편집 가능).")
 
 # 4b IconCards
-ICON_SLOTS = []
 s = FM.add(prs, L[0][BAR], title="2. 환경현황 조사 항목", message=("소음·진동 ", "야간 측정 월 2회로 강화", " — 민원 구간 우선 관리"))
-cards = [("droplets", "수질", "하천수질 7항목 · 저질 5항목 | 분기 1회 측정", "6", "지점", False), ("wind", "대기질", "비산먼지 · PM10 · PM2.5 | 공사 구역 경계", "6", "지점", False), ("volume-2", "소음·진동", "주간 · 야간 등가소음도 | 방음벽 효과 검증", "8", "지점", True), ("trees", "동·식물상", "법정보호종 이식 모니터링 | 춘계 · 하계 · 동계", "2", "구간", False)]
-cw = (1184 - 3 * 24) / 4
-for i, (ic, t, d, v, u, on) in enumerate(cards):
-    x = 48 + i * (cw + 24)
-    rect(s, x, 128, cw, 512, CREAM, MSO_SHAPE.ROUNDED_RECTANGLE, radius=8)
-    rect(s, x + 28, 160, 70, 70, AMBER if on else TINT, MSO_SHAPE.OVAL)
-    ICON_SLOTS.append((len(prs.slides), ic, x + 28 + 15, 160 + 15, 40, on))
-    text(s, x + 28, 252, cw - 56, 32, t, size=18, color=DEEP, bold=True)
-    text(s, x + 28, 294, cw - 56, 160, d.split(" | "), size=14, color=SUB, spacing=1.45)
-    rect(s, x + 28, 530, cw - 56, 1, LINE)
-    text(s, x + 28, 546, cw - 56, 64, [((v, {'size': 36, 'bold': True, 'color': INK}), ("  " + u, {'size': 14, 'bold': True, 'color': ACCINK}))])
+if not SK.body(s, "sv", PAT["sv"], ICON_SLOTS):      # the layout's own design (fd_bodies), else the default
+    cards = [("droplets", "수질", "하천수질 7항목 · 저질 5항목 | 분기 1회 측정", "6", "지점", False), ("wind", "대기질", "비산먼지 · PM10 · PM2.5 | 공사 구역 경계", "6", "지점", False), ("volume-2", "소음·진동", "주간 · 야간 등가소음도 | 방음벽 효과 검증", "8", "지점", True), ("trees", "동·식물상", "법정보호종 이식 모니터링 | 춘계 · 하계 · 동계", "2", "구간", False)]
+    cw = (1184 - 3 * 24) / 4
+    for i, (ic, t, d, v, u, on) in enumerate(cards):
+        x = 48 + i * (cw + 24)
+        rect(s, x, 128, cw, 512, CREAM, MSO_SHAPE.ROUNDED_RECTANGLE, radius=8)
+        rect(s, x + 28, 160, 70, 70, AMBER if on else TINT, MSO_SHAPE.OVAL)
+        ICON_SLOTS.append((len(prs.slides), ic, x + 28 + 15, 160 + 15, 40, on))
+        text(s, x + 28, 252, cw - 56, 32, t, size=18, color=DEEP, bold=True)
+        text(s, x + 28, 294, cw - 56, 160, d.split(" | "), size=14, color=SUB, spacing=1.45)
+        rect(s, x + 28, 530, cw - 56, 1, LINE)
+        text(s, x + 28, 546, cw - 56, 64, [((v, {'size': 36, 'bold': True, 'color': INK}), ("  " + u, {'size': 14, 'bold': True, 'color': ACCINK}))])
 notes(s, "IconCards — 원 0.73in #DCEBE6. 대등한 카드는 모두 같은 색이고, 앰버는 키 메시지·본문이 짚는 카드 하나(여기서는 소음·진동)에만 — 강조할 카드가 없으면 앰버 없음, 아이콘은 Assets › Icons SVG 0.42in. 딥그린·앰버 위 아이콘은 그래픽 채우기로 색 변경.")
 
 # 4c Two tables with subtitles — icon subtitles, tone 1 / tone 2 heads, centred cells, bullet column left
@@ -268,71 +297,74 @@ notes(s, "소제목 + 표 두 개 — 표마다 소제목 기호(아이콘 상�
 
 # 5 Section divider Ⅱ
 s = FM.add(prs, L[1][DIV], title="과업 수행 계획")
-divider_items(s, [("2.1", "과업 협의절차"), ("2.2", "환경영향평가 협의 절차"), ("2.3", "약식전략환경영향평가 협의 절차")])
+SK.divider(s, [("2.1", "과업 협의절차"), ("2.2", "환경영향평가 협의 절차"), ("2.3", "약식전략환경영향평가 협의 절차")])
 notes(s, "SectionDivider — 장 마스터 'Ⅱ 과업 수행 계획'의 '간지' 레이아웃.")
 
 # 6 Process flow
 s = FM.add(prs, L[1][BAR], title="1. 과업 협의절차", message=("5단계 중 ", "주민 의견수렴(STEP 03)", "이 전체 일정의 변수"))
-# Steps of one sequence are all on the brand ramp: the accent is never one of the sequence colours. It marks only the
-# step the slide is about (here STEP 03, named in the key message) — on its icon circle and rule, not on the chevron.
-EMPH = 2
-steps = [("STEP 01", "평가준비서 작성", RAMP5[0], CREAM, "3개월", "평가항목·범위 설정, 대안 검토", "○○시 · 수행기관", "file-text", "평가준비서"),
-         ("STEP 02", "평가협의회 심의", RAMP5[1], CREAM, "1개월", "평가 항목 등 결정내용 공개", "환경영향평가협의회", "users", "심의 결과 · 결정내용 공개문"),
-         ("STEP 03", "초안 공람·설명회", RAMP5[2], CREAM, "20~40일", "일간·지역신문 공고, 주민 의견수렴", "○○시 → 주민", "messages-square", "평가서 초안 · 설명회 자료"),
-         ("STEP 04", "평가서 본안 협의", RAMP5[3], CREAM, "30일", "지방환경청 검토 및 보완", "지방환경청", "handshake", "평가서 본안 · 보완서"),
-         ("STEP 05", "협의의견 반영·완료", RAMP5[4], CREAM, "보완 후 확정", "협의의견 조치계획 수립·통보", "○○시 · 수행기관", "circle-check", "조치계획서 · 최종 평가서")]
-w = 248
-for i, (k, t, f_, fc, when, d, who, ic, out) in enumerate(steps):
-    x = 48 + i * (w - 14); on = i == EMPH
-    sh = rect(s, x, 128, w, 132, f_, MSO_SHAPE.PENTAGON if i == 0 else MSO_SHAPE.CHEVRON)
-    sh.adjustments[0] = 0.25
-    text(s, x + (24 if i == 0 else 44), 128, w - 80, 132, [((k, {'size': 10.5, 'bold': True}),), ((t, {'size': 16, 'bold': True}),)], color=fc, spacing=1.2, anchor=MSO_ANCHOR.MIDDLE)
-    rect(s, x, 280, 48, 48, AMBER if on else TINT, MSO_SHAPE.OVAL)
-    ICON_SLOTS.append((len(prs.slides), ic, x + 10, 290, 28, on))
-    rect(s, x, 344, w - 30, 3, AMBER if on else SAND)
-    text(s, x, 358, w - 30, 128, [((when, {'size': 18, 'bold': True, 'color': DEEP}),), ((d, {'size': 12, 'color': SUB}),), ((who, {'size': 10.5, 'bold': True, 'color': TEAL}),)], spacing=1.4)
-    rect(s, x, 494, w - 30, 1, LINE)
-    text(s, x, 506, w - 30, 48, [(("산출물", {'size': 10.5, 'bold': True, 'color': MUTED}),), ((out, {'size': 12, 'bold': True, 'color': INK}),)], spacing=1.3)
-n = rect(s, 48, 572, 1184, 52, NOTEBG, MSO_SHAPE.ROUNDED_RECTANGLE, radius=8)
-text(s, 0, 0, 0, 0, [(("Note   ", {'bold': True, 'color': ACCINK}), ("계획 추진일정 및 관계기관 협의 결과에 따라 일부 변경될 수 있음 · 근거 : 「환경영향평가법」 제16조 ~ 제18조", {}))], size=12, color=INK, anchor=MSO_ANCHOR.MIDDLE, shape=n)
-n.text_frame.margin_left = px(16)
+if not SK.body(s, "pr", PAT["pr"], ICON_SLOTS):      # the layout's own design (fd_bodies), else the default
+    # Steps of one sequence are all on the brand ramp: the accent is never one of the sequence colours. It marks only the
+    # step the slide is about (here STEP 03, named in the key message) — on its icon circle and rule, not on the chevron.
+    EMPH = 2
+    steps = [("STEP 01", "평가준비서 작성", RAMP5[0], CREAM, "3개월", "평가항목·범위 설정, 대안 검토", "○○시 · 수행기관", "file-text", "평가준비서"),
+             ("STEP 02", "평가협의회 심의", RAMP5[1], CREAM, "1개월", "평가 항목 등 결정내용 공개", "환경영향평가협의회", "users", "심의 결과 · 결정내용 공개문"),
+             ("STEP 03", "초안 공람·설명회", RAMP5[2], CREAM, "20~40일", "일간·지역신문 공고, 주민 의견수렴", "○○시 → 주민", "messages-square", "평가서 초안 · 설명회 자료"),
+             ("STEP 04", "평가서 본안 협의", RAMP5[3], CREAM, "30일", "지방환경청 검토 및 보완", "지방환경청", "handshake", "평가서 본안 · 보완서"),
+             ("STEP 05", "협의의견 반영·완료", RAMP5[4], CREAM, "보완 후 확정", "협의의견 조치계획 수립·통보", "○○시 · 수행기관", "circle-check", "조치계획서 · 최종 평가서")]
+    w = 248
+    for i, (k, t, f_, fc, when, d, who, ic, out) in enumerate(steps):
+        x = 48 + i * (w - 14); on = i == EMPH
+        sh = rect(s, x, 128, w, 132, f_, MSO_SHAPE.PENTAGON if i == 0 else MSO_SHAPE.CHEVRON)
+        sh.adjustments[0] = 0.25
+        text(s, x + (24 if i == 0 else 44), 128, w - 80, 132, [((k, {'size': 10.5, 'bold': True}),), ((t, {'size': 16, 'bold': True}),)], color=fc, spacing=1.2, anchor=MSO_ANCHOR.MIDDLE)
+        rect(s, x, 280, 48, 48, AMBER if on else TINT, MSO_SHAPE.OVAL)
+        ICON_SLOTS.append((len(prs.slides), ic, x + 10, 290, 28, on))
+        rect(s, x, 344, w - 30, 3, AMBER if on else SAND)
+        text(s, x, 358, w - 30, 128, [((when, {'size': 18, 'bold': True, 'color': DEEP}),), ((d, {'size': 12, 'color': SUB}),), ((who, {'size': 10.5, 'bold': True, 'color': TEAL}),)], spacing=1.4)
+        rect(s, x, 494, w - 30, 1, LINE)
+        text(s, x, 506, w - 30, 48, [(("산출물", {'size': 10.5, 'bold': True, 'color': MUTED}),), ((out, {'size': 12, 'bold': True, 'color': INK}),)], spacing=1.3)
+    n = rect(s, 48, 572, 1184, 52, NOTEBG, MSO_SHAPE.ROUNDED_RECTANGLE, radius=8)
+    text(s, 0, 0, 0, 0, [(("Note   ", {'bold': True, 'color': ACCINK}), ("계획 추진일정 및 관계기관 협의 결과에 따라 일부 변경될 수 있음 · 근거 : 「환경영향평가법」 제16조 ~ 제18조", {}))], size=12, color=INK, anchor=MSO_ANCHOR.MIDDLE, shape=n)
+    n.text_frame.margin_left = px(16)
 notes(s, "ProcessFlow — 순서 단계는 모두 브랜드 램프(5단계: #004445 → #0D5054 → #206664 → #2A716C → #347C73, 크림 글자). 앰버는 단계 색으로 쓰지 않고, 슬라이드가 말하는 단계 하나(키 메시지의 STEP 03)만 아이콘 원·상단 선을 앰버로. 강조할 단계가 없으면 앰버 없음. 단계 수가 줄면 셰브런 폭을 늘리고, 본문이 비면 산출물 행·아이콘으로 채운다(여백 규칙 §7-2).")
 
 # 7 Procedure diagrams (ProcedureFlow / ProcedureTracks) — shared layout engine fd_proc.py, chapter Ⅱ '본문' layout
 import fd_proc as FP, fd_proc_example as GP
 for name, title in (("ProcedureFlow", "2. 환경영향평가 협의 절차"), ("ProcedureTracks", "3. 약식전략환경영향평가 협의 절차")):
     d = GP.SLIDES[name]; s = FM.add(prs, L[1][BODY], title=title)
-    c = FP.Canvas(); d["fn"](c); FP.to_pptx(c, s, globals())
+    if not (name == "ProcedureTracks" and SK.body(s, "wf", PAT["wf"], ICON_SLOTS)):
+        c = FP.Canvas(); d["fn"](c); FP.to_pptx(c, s, globals())
     notes(s, name + " - 근거 법령(왼쪽, 오른쪽 맞춤) · 단계(가운데) · 세부 패널(오른쪽). Every box, arrow and connector is a native shape. "
           "Add a step: copy a step box + its arrow + its law text, then select all steps and use Align > Distribute Vertically so the column still ends on the footer line.")
 
 # 8 Section divider Ⅲ
 s = FM.add(prs, L[2][DIV], title="리스크·용역비 검토")
-divider_items(s, [("3.1", "처분 사례로 본 리스크"), ("3.2", "용역비 비교 검토")])
+SK.divider(s, [("3.1", "처분 사례로 본 리스크"), ("3.2", "용역비 비교 검토")])
 notes(s, "SectionDivider — 장 마스터 'Ⅲ 리스크·용역비 검토'의 '간지' 레이아웃.")
 
 # 9 Table
 s = FM.add(prs, L[2][BAR], title="1. 수행사가 바뀐 직후, 사후조사가 끊겼다", message=("공사시 수행사가 운영시까지 → ", "복잡한 사업일수록 업무 연계성 중요", ""))
-E = lambda t: (t, {'bold': True, 'color': DEEP})          # emphasis run: the cause
-rows = [("사업", "연도", "발생한 문제", "원인", "처분"),
-        ("A 일반산단", "2026", "운영시 사후조사 누락", (("공사시 종료 → ", {}), E("운영시 전환 후 미착수")), "과태료"),
-        ("B 일반산단", "2023", "운영시 사후조사 누락", (("준공 후 ", {}), E("관리 주체 이관 · 담당자 교체")), "과태료"),
-        ("C 일반산단", "2020", "운영시 사후조사 일부 누락", (("공사사 → 운영사 ", {}), E("수행업체 변경"), (" 후 누락", {})), "고발 + 벌금"),
-        ("D 농공단지", "2020", "운영시 사후조사 누락", (("공사사 → 운영사 ", {}), E("수행업체 변경"), (" 후 누락", {})), "고발"),
-        ("E 일반산단", "2020", "운영시 사후조사 누락", (("공사사 → 운영사 ", {}), E("수행업체 변경"), (" 후 누락", {})), "형사고발"),
-        ("F 일반산단", "2020", "운영시 사후조사 중단", "사업자 교체 과정에서 누락", "고발")]
-FM.subtitle(s, 48, 128, 1184, "처분 사례", icon="triangle-alert", slots=ICON_SLOTS, note="최근 6건 · 예시 데이터")
-RH, HH = 50, 40
-data_table(s, 48, 172, 1184, rows, [210, 90, 250, 480, 154], hh=HH, rh=RH)
-tb = 172 + HH + RH * (len(rows) - 1) + 28                 # findings strip fills the rest of the body
-rect(s, 48, tb, 1184, 1, LINE)
-facts = [("5", " / 6건", "수행사·관리주체 교체 직후 발생"), ("4", "건", "고발 이상 처분 (과태료 2건 외)"), ("4", "건", "2020년 한 해에 집중")]
-fw = 1184 / 3
-for i, (n_, u, d) in enumerate(facts):
-    x = 48 + i * fw + (0 if i == 0 else 24)
-    if i: rect(s, 48 + i * fw, tb + 16, 1, 76, LINE)
-    text(s, x, tb + 10, fw - 48, 46, [((n_, {'size': 27, 'bold': True, 'color': DEEP if i == 0 else INK}), (u, {'size': 14, 'bold': True, 'color': SUB}))], anchor=MSO_ANCHOR.BOTTOM)
-    text(s, x, tb + 62, fw - 48, 30, d, size=12, color=SUB, anchor=MSO_ANCHOR.MIDDLE)
+if not SK.body(s, "rk", PAT["rk"], ICON_SLOTS):      # the layout's own design (fd_bodies), else the default
+    E = lambda t: (t, {'bold': True, 'color': DEEP})          # emphasis run: the cause
+    rows = [("사업", "연도", "발생한 문제", "원인", "처분"),
+            ("A 일반산단", "2026", "운영시 사후조사 누락", (("공사시 종료 → ", {}), E("운영시 전환 후 미착수")), "과태료"),
+            ("B 일반산단", "2023", "운영시 사후조사 누락", (("준공 후 ", {}), E("관리 주체 이관 · 담당자 교체")), "과태료"),
+            ("C 일반산단", "2020", "운영시 사후조사 일부 누락", (("공사사 → 운영사 ", {}), E("수행업체 변경"), (" 후 누락", {})), "고발 + 벌금"),
+            ("D 농공단지", "2020", "운영시 사후조사 누락", (("공사사 → 운영사 ", {}), E("수행업체 변경"), (" 후 누락", {})), "고발"),
+            ("E 일반산단", "2020", "운영시 사후조사 누락", (("공사사 → 운영사 ", {}), E("수행업체 변경"), (" 후 누락", {})), "형사고발"),
+            ("F 일반산단", "2020", "운영시 사후조사 중단", "사업자 교체 과정에서 누락", "고발")]
+    FM.subtitle(s, 48, 128, 1184, "처분 사례", icon="triangle-alert", slots=ICON_SLOTS, note="최근 6건 · 예시 데이터")
+    RH, HH = 50, 40
+    data_table(s, 48, 172, 1184, rows, [210, 90, 250, 480, 154], hh=HH, rh=RH)
+    tb = 172 + HH + RH * (len(rows) - 1) + 28                 # findings strip fills the rest of the body
+    rect(s, 48, tb, 1184, 1, LINE)
+    facts = [("5", " / 6건", "수행사·관리주체 교체 직후 발생"), ("4", "건", "고발 이상 처분 (과태료 2건 외)"), ("4", "건", "2020년 한 해에 집중")]
+    fw = 1184 / 3
+    for i, (n_, u, d) in enumerate(facts):
+        x = 48 + i * fw + (0 if i == 0 else 24)
+        if i: rect(s, 48 + i * fw, tb + 16, 1, 76, LINE)
+        text(s, x, tb + 10, fw - 48, 46, [((n_, {'size': 27, 'bold': True, 'color': DEEP if i == 0 else INK}), (u, {'size': 14, 'bold': True, 'color': SUB}))], anchor=MSO_ANCHOR.BOTTOM)
+        text(s, x, tb + 62, fw - 48, 30, d, size=12, color=SUB, anchor=MSO_ANCHOR.MIDDLE)
 notes(s, "DataTable — PowerPoint 기본 표(스타일 없음, 표 눈금 없음) + 표 자체 그림자. 머리행 채우기 #DCEBE6 + 아래 1.5pt #004445(11pt 굵게 #004445), 본문 흰색 + 아래 0.75pt #EEE9DA(12pt), 세로선·줄무늬 없음, 셀 가운데 정렬. 강조는 원인 칸 근거 문구만 #004445 굵게. 행·열은 표 레이아웃 › 삽입으로 — 이웃 서식이 복사됨. 꼬리말 출처 줄은 두지 않음. 예시 데이터.")
 
 # 10 Native bar chart + takeaway
@@ -351,13 +383,15 @@ pt = pl.series[1].points[2]; pt.format.fill.solid(); pt.format.fill.fore_color.r
 va = ch.value_axis; va.visible = False; va.has_major_gridlines = True; va.major_gridlines.format.line.color.rgb = H(LINE); va.maximum_scale = 15
 ca = ch.category_axis; ca.tick_labels.font.size = Pt(12); ca.tick_labels.font.color.rgb = H(SUB); ca.format.line.color.rgb = H(SAND)
 p = rect(s, 816, 128, 416, 544, DEEP, MSO_SHAPE.ROUNDED_RECTANGLE, radius=8)
-text(s, 848, 160, 360, 22, "3개년 총 절감", size=12, color=AMBER, bold=True)
-text(s, 848, 190, 360, 80, [(("4.2", {'size': 48, 'bold': True, 'color': CREAM}), (" 억원", {'size': 19.5, 'bold': True, 'color': AMBER}))])
+import fd_presets as _FP
+ACC_ON_DEEP = AMBER if _FP.contrast(AMBER, DEEP) >= 4.5 else _FP._lift_until(AMBER, DEEP, 4.5)   # light palettes: lift the accent until it reads on deep
+text(s, 848, 160, 360, 22, "3개년 총 절감", size=12, color=ACC_ON_DEEP, bold=True)
+text(s, 848, 190, 360, 80, [(("4.2", {'size': 48, 'bold': True, 'color': CREAM}), (" 억원", {'size': 19.5, 'bold': True, 'color': ACC_ON_DEEP}))])
 text(s, 848, 290, 352, 100, "신규 발주 대비 설계변경 시 착수·인수인계 비용이 발생하지 않습니다.", size=14, color=SOFT2, spacing=1.5)
 kb = text(s, 848, 546, 352, 100, ["조사 공백 0일 — 연속 데이터 확보", "협의 창구 일원화", "재조사 비용 미발생"], size=12, color=CREAM, spacing=1.6)
 for para in kb.text_frame.paragraphs:                     # native bullets, not typed squares
     pPr = para._p.get_or_add_pPr(); pPr.set('marL', str(int(px(18)))); pPr.set('indent', str(-int(px(18))))
-    bc = etree.SubElement(pPr, A + 'buClr'); etree.SubElement(bc, A + 'srgbClr', val=AMBER)
+    bc = etree.SubElement(pPr, A + 'buClr'); etree.SubElement(bc, A + 'srgbClr', val=ACC_ON_DEEP)
     etree.SubElement(pPr, A + 'buSzPct', val='100000'); etree.SubElement(pPr, A + 'buFont', typeface='Pretendard')
     etree.SubElement(pPr, A + 'buChar', char=BULLET[1][0])
 notes(s, "BarChart — 기준 계열 #C9C0A3, 비교 #004445, 강조할 막대 하나만 #EAA700. 세로 축 숨김 + 데이터 레이블. 단위는 차트 위에 붙여 씀(꼬리말 출처 줄 없음).")
@@ -369,6 +403,8 @@ r.line.dash_style = 7
 text(s, 48, 370, 1184, 30, "BODY · 12 columns · gutter 24px(0.25in) · 좌우 여백 48px(0.5in) · y 128–640px", size=12, color=MUTED, align=PP_ALIGN.CENTER)
 notes(s, "빈 본문 틀 — 장 마스터의 '본문 + 키 메시지' 레이아웃. 메시지 바가 필요 없으면(또는 사용자가 고르지 않았으면) 레이아웃을 '본문'으로 바꿉니다.")
 
+FL.fit_body(prs, ICON_SLOTS)                   # the other body blocks are drawn for the default zone: map them into the layout's
+prs.core_properties.keywords = f"PPT-Fab layout={FL.FP.LAYOUT_ID}"      # fd_fill_check reads the layout's body zone
 prs.save(OUT)
 import json
 json.dump(ICON_SLOTS, open(OUT + ".icons.json", "w"))

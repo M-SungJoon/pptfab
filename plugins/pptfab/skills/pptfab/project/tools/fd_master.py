@@ -410,9 +410,17 @@ def logo_slot(s, x, y, w, h, name="Logo slot"):
     """Empty frame that fd_finish.ps1 replaces with the client CI (fitted: height ≤ 28px, width ≤ w, right-aligned)."""
     r = rect(s, x, y, w, h, None); r.name = name; return r
 
-def build(prs, chapters, theme="general", logo=False):
-    """chapters: [(numeral, name), ...] e.g. ("Ⅱ", "과업 수행 계획"). Returns {"공통": {layout name: layout}, 0: {...}, 1: {...}}.
-    logo=True leaves an empty 'Logo slot' frame for the client CI (placed by fd_finish.ps1); otherwise the 'CI·Logo' text placeholder."""
+KEYHI = BARHI   # colour of the emphasis run in the key-message sentence; a layout with a light bar sets its own (fd_layouts)
+
+def build(prs, chapters, theme="general", logo=False, doc=""):
+    """chapters: [(numeral, name[, [sub-items]]), ...] e.g. ("Ⅱ", "과업 수행 계획"). Returns {"공통": {layout name: layout}, 0: {...}, 1: {...}}.
+    logo=True leaves an empty 'Logo slot' frame for the client CI (placed by fd_finish.ps1); otherwise the 'CI·Logo' text placeholder.
+    doc = document name shown by layouts that carry it (글래스 · 에디토리얼 footers); sub-items feed the editorial rail.
+    The layout (FD_LAYOUT, brand book §2-2) picks the frame: 'default' is drawn here, the others in fd_layouts.py."""
+    if FP.LAYOUT_ID != "default":
+        import fd_layouts as FL
+        return FL.build(prs, chapters, theme=theme, logo=logo, doc=doc)
+    chapters = [c[:2] for c in chapters]
     TH = str(theme_dir(theme)) + "/" + theme
     T = prs.slide_master
     # master: tag pill, logo, hairline, title placeholder (position + title style)
@@ -523,7 +531,7 @@ def add(prs, layout, title=None, message=None, bg=None):
             for k, seg in enumerate(message):
                 if not seg: continue
                 r = p.add_run(); r.text = seg
-                if k == 1: r.font.color.rgb = H(BARHI)
+                if k == 1: r.font.color.rgb = H(KEYHI)
     if bg:
         s.background.fill.solid(); s.background.fill.fore_color.rgb = H(bg)
     return s

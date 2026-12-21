@@ -5,8 +5,8 @@ Only colour values and font names change between presets; every layout, size, we
 (second step of the same hue), accent (the one highlight) and paper (warm panel / text on deep) — and every other
 token is derived from them with the same formulas, then pushed darker until the contrast rules hold.
 
-Pick with environment variables (default = forest + pretendard, identical to the original deck):
-    FD_PALETTE=<PALETTES id>   FD_FONT=pretendard|freesentation|nanum
+Pick with environment variables (default = forest + pretendard + default layout, identical to the original deck):
+    FD_PALETTE=<PALETTES id>   FD_FONT=pretendard|freesentation|nanum   FD_LAYOUT=default|glass|editorial|geometric
 """
 import os
 
@@ -146,8 +146,28 @@ def tokens(pid):
         c["BARNUM"] = _darken_until(c["BARNUM"], c["BAR1"], 3.0)
     return c
 
+# Layout (brand book §2-2) — the fourth deck choice: the frame of every slide (cover, agenda, divider, header, key
+# message bar, page number) and where the body sits. Colours and fonts above stay the same in every layout.
+# id: (name, description). Drawing lives in fd_layouts.py; 'default' is the original PPT-Fab frame.
+LAYOUTS = {
+    "default":   ("기본", "흰 바탕 + 장 꼬리표 · 그라데이션 머리 선 · 짙은 키 메시지 띠 (처음 디자인)"),
+    "glass":     ("글래스", "빛 번짐 바탕 위 반투명 유리판 · 표지와 간지도 유리 패널 · 키 메시지는 유리 막대"),
+    "editorial": ("에디토리얼·레일", "왼쪽 짙은 목차 레일 + 직각 편집 그리드 · 선으로 나눔 · 키 메시지는 SUMMARY 한 줄"),
+    "geometric": ("기하학 프레임", "짙은 머리띠 + 다면 삼각형(파셋) · 원형 아이콘 링 · 키 메시지는 아래 옅은 띠"),
+}
+# body zone of each layout in px (brand book §7-2): x0, x1, top, bottom with a key-message bar, bottom without one.
+# fd_fill_check.py judges against these; fd_layouts.fit_body() maps the default zone onto them.
+LAYOUT_BOX = {
+    "default":   (48, 1232, 128, 640, 672),
+    "glass":     (56, 1224, 140, 608, 672),
+    "editorial": (260, 1224, 98, 610, 670),
+    "geometric": (48, 1232, 145, 642, 672),
+}
+
 PALETTE_ID = os.environ.get("FD_PALETTE", "forest")
 FONT_ID = os.environ.get("FD_FONT", "pretendard")
+LAYOUT_ID = os.environ.get("FD_LAYOUT", "default")
+if LAYOUT_ID not in LAYOUTS: raise SystemExit(f"FD_LAYOUT='{LAYOUT_ID}' — choose one of: {', '.join(LAYOUTS)}")
 MODE = mode(PALETTE_ID)
 C = tokens(PALETTE_ID)
 WEIGHT = FONTS[FONT_ID][1]

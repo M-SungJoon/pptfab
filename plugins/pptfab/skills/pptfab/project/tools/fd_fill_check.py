@@ -9,6 +9,9 @@ Slides are judged by their layout (brand book §2-1): '본문' → zone 672, '�
 other layout (표지 · 표지 사진 · 목차 · 간지) is skipped. Decks built without masters fall back to the old shape test
 (header tag at x=48,y=26; a full-width shape at y >= 650 is the bar).
 
+Layouts (brand book §2-2): the builder writes "PPT-Fab layout=<id>" in the file's keywords; the zone bottoms and the
+header line then come from fd_presets.LAYOUT_BOX (e.g. glass 608/672, editorial 610/670, geometric 642/672).
+
 What counts as content: every slide shape below the header (y >= 120) except placeholders (title, message) and
 shapes at y >= 650. A small caption line (<= 20px high, runs <= 10.5pt) attached to a figure is ignored.
 
@@ -18,8 +21,11 @@ Also reports the largest vertical gap between content blocks (WARN > 56px): a sl
 usage:  python fd_fill_check.py deck.pptx [--json]
 exit code 1 when any slide fails.
 """
-import sys, json
+import sys, json, re
+from pathlib import Path
 from pptx import Presentation
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from fd_presets import LAYOUT_BOX
 
 EMU = 9525
 TOL, GAP_WARN = 24, 56
@@ -37,6 +43,9 @@ def is_caption(sh):
 def check(path):
     prs = Presentation(path)
     W = px(prs.slide_width)
+    m = re.search(r"PPT-Fab layout=(\w+)", prs.core_properties.keywords or "")
+    _, _, top, zkey, zplain = LAYOUT_BOX.get(m.group(1) if m else "default", LAYOUT_BOX["default"])
+    head = min(120, top - 10)
     out = []
     for i, s in enumerate(prs.slides, 1):
         shapes = [sh for sh in s.shapes if not sh.is_placeholder]
@@ -47,15 +56,15 @@ def check(path):
             bar = any(px(sh.top) >= 650 and px(sh.width) >= W - 2 for sh in shapes)
         else:
             out.append(dict(slide=i, status="skip", reason=f"layout '{lay}'")); continue
-        zone = 640 if bar else 672
+        zone = zkey if bar else zplain
         boxes, caps = [], []
         for sh in shapes:
             t, b = px(sh.top), px(sh.top) + px(sh.height)
-            if t < 120 or t >= 650: continue
+            if t < head or t >= 650: continue
             if is_caption(sh): continue
             boxes.append((t, b))
         if not boxes:
-            out.append(dict(slide=i, status="FAIL", zone=zone, bottom=None, empty=zone - 128)); continue
+            out.append(dict(slide=i, status="FAIL", zone=zone, bottom=None, empty=zone - top)); continue
         bottom = max(b for _, b in boxes)
         empty = round(zone - bottom)
         # largest vertical gap between content blocks (merge overlapping spans)

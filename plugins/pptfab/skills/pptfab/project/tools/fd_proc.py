@@ -24,7 +24,7 @@ class Canvas:
         self.ops.append(("check", dict(x=x, y=y, s=s, name=name)))
 
 # Border rules (brand book §5): 1 same-colour surfaces get a hairline, 2 the one current item gets a
-# 1.5pt deep outline instead of a fill, 3 conditional / optional items get a dashed outline and no fill.
+# 1.5pt deep outline instead of a fill, 3 conditional / optional items get a dashed outline on a plain white card (no shadow).
 HAIR = ("line", 0.75, False)
 CURRENT = ("deep", 1.5, False)
 OPTIONAL = ("line-strong", 1, True)
@@ -81,7 +81,7 @@ def procedure_flow(c, steps, panels, top=BODY_TOP, bottom=BODY_BOTTOM):
     pys, phs, pgap = spread(ph, top, bottom, 12, 40, lambda i, s, e: s + min(e, 16))
     for k, (p, y, h) in enumerate(zip(panels, pys, phs)):
         cond = p.get("cond")
-        c.box(PX, y, PW, h, None if cond else "white", radius=12, shadow=None if cond else "soft", line=OPTIONAL if cond else HAIR, name=f"Panel {k+1}")
+        c.box(PX, y, PW, h, "white", radius=12, shadow=None if cond else "soft", line=OPTIONAL if cond else HAIR, name=f"Panel {k+1}")
         title = [(p["title"], {"bold": True, "color": "deep", "size": 17.33})]
         if p.get("qual"): title.append(("  " + p["qual"], {"size": 14, "color": "ink-muted"}))
         c.text(PX + 18, y + 12, PW - 36, 26, [title], valign="m", name=f"Panel {k+1} title")

@@ -29,24 +29,34 @@ foreach($s in $slots){
   $pic = $p.Slides.Item([int]$s[0]).Shapes.AddPicture($svg,0,-1,[double]$s[2]*0.75,[double]$s[3]*0.75,[double]$s[4]*0.75,[double]$s[4]*0.75)
   $pic.Name = "icon-$($s[1])"
 }
-# client CI: replace every empty "Logo slot" frame (masters) and "Logo slot (dark)" (slides) with the file, fitted
+# client CI: every empty "Logo slot" frame gets the light CI, every "Logo slot (dark)" the reverse CI, fitted
 $logos = 0
+# slot names: "Logo slot" (light ground) / "Logo slot (dark)" (dark ground); a " · left" suffix aligns the CI left
 function Place-Logo($shapes, $slotName, $file){
   for($i=$shapes.Count;$i -ge 1;$i--){
     $f = $shapes.Item($i)
-    if($f.Name -ne $slotName){ continue }
+    if(($f.Name -ne $slotName) -and ($f.Name -ne "$slotName · left")){ continue }
+    if($f.HasTextFrame -and $f.TextFrame.HasText){ continue }   # the 'CI·Logo' text placeholder is not a slot
     $l = $shapes.AddPicture($file,0,-1,$f.Left,$f.Top,-1,-1)
     $l.LockAspectRatio = -1
     $l.Height = 21                                         # 28px
     if($l.Width -gt $f.Width){ $l.Width = $f.Width }
-    $l.Left = $f.Left + $f.Width - $l.Width; $l.Top = $f.Top + ($f.Height - $l.Height)/2
+    if($f.Name -like '* left'){ $l.Left = $f.Left } else { $l.Left = $f.Left + $f.Width - $l.Width }
+    $l.Top = $f.Top + ($f.Height - $l.Height)/2
     $l.Name = "Client CI"; $f.Delete(); $script:logos++
   }
 }
+function Place-Everywhere($slotName, $file){              # masters, their layouts, and slides
+  foreach($d in $p.Designs){
+    Place-Logo $d.SlideMaster.Shapes $slotName $file
+    foreach($cl in $d.SlideMaster.CustomLayouts){ Place-Logo $cl.Shapes $slotName $file }
+  }
+  foreach($sl in $p.Slides){ Place-Logo $sl.Shapes $slotName $file }
+}
 if (Test-Path "$Pptx.logo.json") {
   $lg = Get-Content "$Pptx.logo.json" -Raw | ConvertFrom-Json
-  if($lg.light){ foreach($d in $p.Designs){ Place-Logo $d.SlideMaster.Shapes "Logo slot" $lg.light } }
-  if($lg.dark){ foreach($sl in $p.Slides){ Place-Logo $sl.Shapes "Logo slot (dark)" $lg.dark } }
+  if($lg.light){ Place-Everywhere "Logo slot" $lg.light }
+  if($lg.dark){ Place-Everywhere "Logo slot (dark)" $lg.dark }
 }
 # save with the used fonts embedded (subset): a PC without them otherwise falls back to another font,
 # lines grow and titles wrap (example/04). Then list any font that still did not go in.
