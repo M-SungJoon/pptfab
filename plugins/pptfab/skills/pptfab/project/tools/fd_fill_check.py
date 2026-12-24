@@ -34,10 +34,10 @@ TOL, GAP_WARN = 24, 56
 def px(v): return (v or 0) / EMU
 
 
-def is_caption(sh):
+def is_caption(sh, cap=10.5):
     if not sh.has_text_frame or px(sh.height) > 20 or px(sh.width) < 200: return False
     sizes = [r.font.size.pt for p in sh.text_frame.paragraphs for r in p.runs if r.font.size]
-    return bool(sizes) and max(sizes) <= 10.5
+    return bool(sizes) and max(sizes) <= cap
 
 
 def check(path):
@@ -46,6 +46,7 @@ def check(path):
     m = re.search(r"PPT-Fab layout=(\w+)", prs.core_properties.keywords or "")
     _, _, top, zkey, zplain = LAYOUT_BOX.get(m.group(1) if m else "default", LAYOUT_BOX["default"])
     head = min(120, top - 10)
+    cap = 12 if "size=large" in (prs.core_properties.keywords or "") else 10.5      # caption size (FD_SIZE)
     out = []
     for i, s in enumerate(prs.slides, 1):
         shapes = [sh for sh in s.shapes if not sh.is_placeholder]
@@ -61,7 +62,7 @@ def check(path):
         for sh in shapes:
             t, b = px(sh.top), px(sh.top) + px(sh.height)
             if t < head or t >= 650: continue
-            if is_caption(sh): continue
+            if is_caption(sh, cap): continue
             boxes.append((t, b))
         if not boxes:
             out.append(dict(slide=i, status="FAIL", zone=zone, bottom=None, empty=zone - top)); continue

@@ -7,6 +7,7 @@ token is derived from them with the same formulas, then pushed darker until the 
 
 Pick with environment variables (default = forest + pretendard + default layout, identical to the original deck):
     FD_PALETTE=<PALETTES id>   FD_FONT=pretendard|freesentation|nanum   FD_LAYOUT=default|glass|editorial|geometric
+    FD_SIZE=small|large   (text size of the body slides, brand book §3-3; default small = the original sizes)
 """
 import os
 
@@ -46,6 +47,12 @@ FONT_FILES = {
     "freesentation": ["Freesentation-4Regular.ttf", "Freesentation-5Medium.ttf", "Freesentation-6SemiBold.ttf",
                       "Freesentation-7Bold.ttf", "Freesentation-8ExtraBold.ttf"],
     "nanum": ["NanumGothic.ttf", "NanumGothicBold.ttf", "NanumGothicExtraBold.ttf"],
+}
+
+# text size (brand book §3-3): id: (name, step on body-slide text under 20pt, note). Applied by fd_textsize.py on save.
+SIZES = {
+    "small": ("작게", 1.0, "본문 14pt · 세부 12pt · 캡션 10.5pt (처음 크기)"),
+    "large": ("크게", 1.15, "본문 16pt · 세부 14pt · 캡션 12pt"),
 }
 
 # ---------------------------------------------------------------- colour maths
@@ -167,6 +174,8 @@ LAYOUT_BOX = {
 PALETTE_ID = os.environ.get("FD_PALETTE", "forest")
 FONT_ID = os.environ.get("FD_FONT", "pretendard")
 LAYOUT_ID = os.environ.get("FD_LAYOUT", "default")
+SIZE_ID = os.environ.get("FD_SIZE", "small")
+if SIZE_ID not in SIZES: raise SystemExit(f"FD_SIZE='{SIZE_ID}' — choose one of: {', '.join(SIZES)}")
 if LAYOUT_ID not in LAYOUTS: raise SystemExit(f"FD_LAYOUT='{LAYOUT_ID}' — choose one of: {', '.join(LAYOUTS)}")
 MODE = mode(PALETTE_ID)
 C = tokens(PALETTE_ID)

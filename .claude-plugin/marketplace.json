@@ -10,7 +10,7 @@
     {
       "name": "pptfab",
       "source": "./plugins/pptfab",
-      "version": "1.1.1",
+      "version": "1.2.0",
       "description": "보고서형 PPTX를 피티팹 규칙으로 만드는 스킬과 도구"
     }
   ]

@@ -3,7 +3,7 @@
 **보고서형 PPTX를 위한 디자인 시스템.** 착수보고 · 주민설명회 · 사후환경영향조사 제안처럼 *근거와 숫자로 설득하는* 발표자료를 한 가지 감각으로 만듭니다. AI(Claude Code · Codex · Antigravity/Gemini)가 이 규칙대로 PPTX를 만들도록 키트로 묶었습니다.
 
 - 브랜드북: [`plugins/pptfab/skills/pptfab/project/README.md`](plugins/pptfab/skills/pptfab/project/README.md)
-- 디자인 시안(색 팔레트 8종 × 글꼴 3종 × 표지 디자인 17종 미리보기): https://claude.ai/artifact/N7Mv1D6chc6cwERzGwYbR5
+- 디자인 시안(색 팔레트 8종 × 글꼴 3종 × 글자 크기 2종 × 표지 디자인 17종 미리보기): https://claude.ai/artifact/N7Mv1D6chc6cwERzGwYbR5
 
 ## 필요한 환경
 

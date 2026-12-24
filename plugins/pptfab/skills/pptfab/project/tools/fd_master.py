@@ -276,6 +276,11 @@ def new():
         etree.SubElement(es, A + 'effectLst')
     root.set('name', 'PPT-Fab')
     tp._blob = etree.tostring(root, xml_declaration=True, encoding='UTF-8', standalone=True)
+    if FP.SIZE_ID != "small":                                # text size (FD_SIZE): grown once, when the finished deck is saved
+        save = prs.save
+        def save_sized(out):
+            import fd_textsize; fd_textsize.grow(prs); save(out)
+        prs.save = save_sized
     return prs
 
 # ---------------------------------------------------------------- low-level master / layout plumbing
